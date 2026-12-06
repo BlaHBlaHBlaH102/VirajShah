@@ -123,6 +123,7 @@ button{font:inherit;color:inherit}
 /* ───────── Scene (hero + floorplan) ───────── */
 .scene{height:560vh;position:relative}
 .scene-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+@supports (height:100svh){.scene-stick{height:100svh}}
 .scene-stick::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--wash) 1px,transparent 1px),linear-gradient(90deg,var(--wash) 1px,transparent 1px);background-size:44px 44px;opacity:.8}
 .scene-canvas{position:absolute;inset:0;width:100%;height:100%}
 .scene-vignette{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 78%,transparent) 28%,transparent 54%);pointer-events:none}
@@ -390,7 +391,12 @@ button{font:inherit;color:inherit}
   .pipe svg{min-width:700px}
   .pipe-t{font-size:19px}
   .pipe-s{font-size:16px}
-  .scene-hero{bottom:11vh}
+  .scene-hero{top:112px;bottom:max(24px,7vh)}
+  .scene-hero .kicker{margin:0 0 auto;max-width:100%;font-size:10px;letter-spacing:.16em}
+  .scene-name{font-size:clamp(60px,min(23vw,13vh),400px)}
+  .scene-name span:last-child{-webkit-text-stroke:1.5px var(--fg)}
+  .scene-tag{font-size:clamp(17px,2.6vh,22px);max-width:100%;margin:12px 0 8px}
+  .scene-meta{font-size:9.5px;letter-spacing:.14em;line-height:1.5}
   .cap{top:auto;bottom:168px;width:calc(100% - 2*var(--pad))}
   .cap h2{font-size:clamp(40px,10vw,64px);margin:8px 0 10px}
   .cap p{font-size:15.5px;max-width:52ch}
@@ -399,9 +405,10 @@ button{font:inherit;color:inherit}
   .hud-v{font-size:26px}
   .hud-k{white-space:nowrap;letter-spacing:.1em}
   .scene-cue{display:none}
-  .scene-portrait{width:42vw;top:132px;box-shadow:8px 8px 0 var(--accent)}
-  .scene-hero .kicker{max-width:calc(100% - 46vw)}
+  .scene-portrait{width:min(40vw,23vh);top:62px;right:8px;box-shadow:8px 8px 0 var(--accent)}
   .frc-photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .frc-photos figure:nth-child(4){grid-column:1/-1}
+  .frc-photos figure:nth-child(4) img{aspect-ratio:4/3}
 }
 @media (max-width:899px) and (max-height:760px){
   .cap{bottom:148px}
@@ -418,7 +425,12 @@ button{font:inherit;color:inherit}
   .mx-algo b{font-size:18px;white-space:nowrap}
   .pipe-counts{width:100%;justify-content:space-between}
   .theme-btn span{display:none}
-  .theme-btn{padding:8px}
+  .theme-btn{padding:11px}
+  .nav nav a{padding:10px 13px}
+  .foot-links{gap:4px 28px}
+  .foot-links a{display:inline-block;padding:10px 0 6px}
+  .foot-mail{padding:4px 0}
+  .hud-k,.scene-meta,.mx-head b,.plate-zoom{font-size:10px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

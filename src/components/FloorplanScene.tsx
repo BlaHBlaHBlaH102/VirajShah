@@ -150,7 +150,7 @@ export default function FloorplanScene() {
         const capEl = wrap.querySelector<HTMLElement>(".cap");
         const capH = capEl ? capEl.offsetHeight : 220;
         const hudH = hud.offsetHeight || 90;
-        const top = Math.max(96, vh * 0.1);
+        const top = Math.max(138, vh * 0.1);
         const bottom = vh - hudH - capH - 70;
         unit = Math.max(0.3, Math.min((vw * 0.9) / fp.W, (bottom - top) / fp.H));
         ox = (vw - fp.W * unit) / 2;
