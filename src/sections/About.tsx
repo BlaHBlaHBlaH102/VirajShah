@@ -5,8 +5,9 @@ const INDEX = [
   ["02", "AI-assisted floorplanning", "A controlled study of where learning helps classical chip-floorplanning algorithms", "Research · EDA · ISQED", "2025–26", "#/research"],
   ["03", "PhaseCore", "A closed-loop, water-free cooling design for 3D-IC AI compute, with an economic model and a prototype", "3D-IC · BP AFS Global STEM Innovators", "2026", "#/phasecore"],
   ["04", "Robotics & builds", "Drivetrain lead on FRC 435, mechanical team on FRC 9032, plus a formaldehyde detector, a malaria microscope and custom PCs", "FRC · CAD · Sensors · Duke Ignite", "2021–26", "#/robotics"],
-  ["05", "Click With Confidence", "The nonprofit behind HASS: 2,500+ seniors taught to spot a scam", "Founder · 501(a)", "2022–", "#/community"],
-  ["06", "Skills & background", "Tools, courses, awards, leadership", "Resume", "", "#/background"],
+  ["05", "Photography", "A Tanzania safari and a California coast-to-Yosemite run, plus athlete photography", "Canon EOS Rebel T4i · Nexus Sports Photography", "2025–26", "#/photography"],
+  ["06", "Click With Confidence", "The nonprofit behind HASS: 2,500+ seniors taught to spot a scam", "Founder · 501(a)", "2022–", "#/community"],
+  ["07", "Skills & background", "Tools, courses, awards, leadership", "Resume", "", "#/background"],
 ];
 
 export default function About() {

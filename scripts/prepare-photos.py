@@ -1,6 +1,6 @@
 """Prepares the photography gallery, the research poster plate and the Elite Build Labs ad.
 
-usage: python -I scripts/prepare-photos.py <Downloads dir> <public dir>
+usage: python -I scripts/prepare-photos.py <Downloads dir> <public dir> [<Tanzania photo dir>]
 
   <Downloads>/california2026/best pics/edited/IMG_xxxx.JPG   -> public/photos/cali-xxxx.jpg
   <Downloads>/BUILD.png                                      -> public/img/ebl-ad.jpg
@@ -13,6 +13,7 @@ import pymupdf
 from PIL import Image, ImageOps
 
 dl, pub = sys.argv[1:3]
+tz = sys.argv[3] if len(sys.argv) > 3 else None
 os.makedirs(os.path.join(pub, "photos"), exist_ok=True)
 
 PICKS = ["7866", "7914", "8797", "8070", "8148", "8157", "8266", "8402", "8475", "8553", "8346", "8650", "8756", "8036"]
@@ -24,6 +25,14 @@ for n in PICKS:
     im.save(os.path.join(pub, "photos", f"cali-{n}.jpg"), quality=80, optimize=True, progressive=True)
     sizes[n] = im.size
 print(sizes)
+
+# Tanzania, July 2025 (Canon EOS Rebel T4i): the photos sent to the UNC print shop
+if tz:
+    for f in sorted(os.listdir(tz)):
+        if f.lower().endswith(".jpg") and f.startswith("IMG_"):
+            im = ImageOps.exif_transpose(Image.open(os.path.join(tz, f))).convert("RGB")
+            im.thumbnail((1700, 1700))
+            im.save(os.path.join(pub, "photos", "tz-" + f[4:8] + ".jpg"), quality=80, optimize=True, progressive=True)
 
 ad = Image.open(os.path.join(dl, "BUILD.png")).convert("RGB")
 ad.thumbnail((900, 1200))
