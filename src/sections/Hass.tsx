@@ -81,10 +81,10 @@ export default function Hass() {
               <small>Hardware Accelerated Security System</small>
             </h2>
             <p className="lede">
-              Adults over 60 are the most-targeted group for online fraud, and antivirus only reacts after a
-              payload runs. HASS is an FPGA that sits between the computer and the router and stops a bad
-              lookup <b>before it resolves</b>, with no installation, no configuration, and a warning page written
-              for the person reading it.
+              A pop-up says your computer is infected and helpfully lists a phone number. Antivirus only reacts
+              after a payload runs—by then it’s late. HASS is an FPGA that sits between the computer and the
+              router and stops the bad lookup <b>before it resolves</b>. No install, no setup, and a warning
+              page written for the person actually reading it.
             </p>
             <ul className="facts">
               <li><b>$7.7B</b> lost by seniors, as reported to the FBI IC3 alone</li>

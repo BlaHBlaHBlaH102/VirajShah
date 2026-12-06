@@ -12,13 +12,43 @@ const AWARDS = [
   ["2025", "Upcoming Rookies Award", "Award", "435"],
 ];
 
-const BUILDS = [
-  ["FormaldeGone", "A low-cost, real-time formaldehyde detector for homes: single-analyte sensing with a Winsen MQ-138 and an Arduino MKR 1010. Demoed and awarded at Duke Day 2026.", "https://docs.google.com/document/d/1Soy0RGT-rB3AG1HuGOz7kfW-OwwXf_bqYWWIe5qdspQ/edit?usp=sharing", "Read the paper"],
-  ["Field microscope", "A low-cost microscope that uses AI to spot malarial strains in blood, built in Duke Ignite and presented at Duke Day 2024.", "", ""],
-  ["Click With Confidence extension", "A zero-cost Chrome extension that scans email for fraud and returns a 0–100 risk score, tuned for seniors and live on the Chrome Web Store.", "", ""],
-  ["Congressional App Challenge", "2nd place, NC 4th District (2024). D.I.N.G., a sustainability donation platform, and HurriHelp, AI-assisted disaster-relief coordination.", "", ""],
-  ["Enhanci", "An AI accessibility tool for web developers, built in React with the Gemini API. Hackathon winner.", "", ""],
-  ["Elite Build Labs", "A custom-PC business I founded: 50+ clients, spec to benchmark. Plus Nexus Sports Photography for local athletes.", "", ""],
+const BUILDS: [string, string, string, string][] = [
+  [
+    "FormaldeGone",
+    "A low-cost, real-time detector for formaldehyde (HCHO), a volatile organic compound and carcinogen, in homes. Single-analyte sensing around a Winsen MQ-138 and an Arduino MKR 1010. Award-winning at Duke Day 2026.",
+    "https://docs.google.com/document/d/1jqWY3bktPuFLKYpD3cBA7Ihe29UQeavL/edit?usp=sharing",
+    "Read the paper",
+  ],
+  [
+    "Duke Ignite prototypes",
+    "Working “Water” and “Light” prototypes, presented at Duke Day 2023 and 2024. The Water prototype won Best Prototype from Duke’s Pratt School of Bioengineering, and a low-cost field microscope uses AI to spot malarial strains in blood.",
+    "",
+    "",
+  ],
+  [
+    "Click With Confidence extension",
+    "A zero-cost Chrome extension that scans an email for fraud and hands back a 0–100 risk score, tuned for seniors and live on the Chrome Web Store.",
+    "https://chromewebstore.google.com/detail/click-with-confidence/oclpjnggcfcebbkmnifhocnaallljhpa",
+    "Chrome Web Store",
+  ],
+  [
+    "Congressional App Challenge",
+    "2nd place, NC 4th District (2024). D.I.N.G. is a donation platform that cuts waste and connects a community; HurriHelp coordinates disaster relief with AI.",
+    "",
+    "",
+  ],
+  [
+    "Elite Build Labs",
+    "A custom-PC business I founded: 50+ clients, spec to benchmark. Its sibling, Nexus Sports Photography, shoots athletes.",
+    "",
+    "",
+  ],
+  [
+    "PrePaze Academy curriculum",
+    "I wrote the robotics, AI and PC-building curriculum, then taught it: 50+ instructional hours to 100+ students.",
+    "",
+    "",
+  ],
 ];
 
 export default function Build() {
@@ -26,7 +56,7 @@ export default function Build() {
     <section className="sec" id="build">
       <div className="wrap">
         <Reveal>
-          <p className="kicker">The workbench</p>
+          <p className="kicker">Robotics &amp; builds</p>
           <h2 className="display-xl">
             Things I’ve <em>built</em>
           </h2>
@@ -46,8 +76,10 @@ export default function Build() {
             </div>
             <h3>FIRST Robotics Competition</h3>
             <p>
-              Chassis and power-system design against hard competition deadlines, prototyping challenges, and
-              outreach, plus more than $1,000 raised to keep the teams on the field.
+              Most of my robotics happens before a match: CAD, a drivetrain that has to survive a regional, a power
+              system that can’t brown out mid-game. I led drivetrain and powertrain design for FRC 435, and I’m on the
+              mechanical team for FRC 9032, the RoboWhales, whose 2026 robot, Cyclone, has swerve drive and shoots on
+              the move. I also raised $1,000+ to keep the teams on the field.
             </p>
           </Reveal>
           <Reveal delay={120} className="frc-awards">
@@ -63,6 +95,23 @@ export default function Build() {
             </ul>
           </Reveal>
         </div>
+
+        <Reveal className="frc-photos">
+          <figure className="fp-team">
+            <img src={`${base}img/team-pembroke.jpg`} alt="The RoboWhales, FRC 9032, holding the 2026 UNC Pembroke district winner banner" loading="lazy" />
+            <figcaption>FRC 9032 RoboWhales, winners of the 2026 UNC Pembroke District event.</figcaption>
+          </figure>
+          <figure>
+            <img src={`${base}img/robot-1.jpg`} alt="Cyclone, the 2026 FRC 9032 robot, driving on the field among game pieces" loading="lazy" />
+          </figure>
+          <figure>
+            <img src={`${base}img/robot-2.jpg`} alt="Cyclone cycling game pieces during a match" loading="lazy" />
+          </figure>
+          <figure>
+            <img src={`${base}img/robot-3.jpg`} alt="The FRC 9032 robot approaching the field ramp" loading="lazy" />
+          </figure>
+          <p className="fp-credit">Cyclone, 2026. Photos from team9032.org.</p>
+        </Reveal>
 
         <div className="builds">
           {BUILDS.map(([t, d, h, l], i) => (
@@ -80,25 +129,21 @@ export default function Build() {
         </div>
 
         <Reveal className="offclock">
-          <div className="offclock-copy">
-            <p className="kicker">Off the clock</p>
-            <h3 className="display-serif">
-              Hands in <em>wood</em>, eyes on a <em>lens</em>, fingers on a <em>keyboard</em>.
-            </h3>
-            <ul>
-              <li><b>Woodworking &amp; woodturning.</b> “I can take boring planks of wood and turn them into something dynamic, expressive, and useful.”</li>
-              <li><b>Photography.</b> “Since I was seven or eight, I would go out into my backyard and take photos of all my LEGO sets.” Today: Tanzania’s Serengeti, Tarangire and Ngorongoro, and sports photography.</li>
-              <li><b>Piano.</b> National Guild Auditions, Superior / Superior+ since 2021, and a national feature in Guild Notes Magazine.</li>
-              <li><b>Backcountry.</b> Hiking, rafting, skiing, camping, and a coin collection for the quiet days.</li>
-            </ul>
-          </div>
-          <div className="trek">
-            <img src={`${base}img/trek-3.jpg`} alt="Scouts overlooking a forested valley" loading="lazy" className="t3" />
-            <img src={`${base}img/trek-2.jpg`} alt="Tents pitched in a mountain meadow at dusk" loading="lazy" className="t2" />
-            <img src={`${base}img/trek-4.jpg`} alt="A scout climbing a granite crag" loading="lazy" className="t4" />
-            <img src={`${base}img/trek-1.jpg`} alt="A troop on a trail below red rock formations" loading="lazy" className="t1" />
-            <span className="trek-cap">Backcountry trek, July 2024</span>
-          </div>
+          <p className="kicker">Off the clock</p>
+          <h3 className="display-serif">
+            Hands in <em>wood</em>, eyes on a <em>lens</em>, fingers on a <em>keyboard</em>.
+          </h3>
+          <ul>
+            <li><b>Woodworking &amp; woodturning.</b></li>
+            <li>
+              <b>Photography.</b> I run{" "}
+              <a href="http://sites.google.com/view/virajshahphotography" target="_blank" rel="noopener noreferrer">Viraj Shah Photography</a>{" "}
+              and shoot athletes through Nexus Sports Photography.
+            </li>
+            <li><b>Piano.</b> National Guild Auditions, Superior or Superior+ four years running (2021–2025), and a national feature in Guild Notes Magazine.</li>
+            <li><b>Taekwondo.</b> Black belt.</li>
+            <li><b>Outdoors.</b> Hiking, rafting, skiing, camping, and a coin collection for the quiet days.</li>
+          </ul>
         </Reveal>
       </div>
     </section>

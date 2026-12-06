@@ -19,9 +19,10 @@ export default function Community() {
               Click With <em>Confidence</em>
             </h2>
             <p className="lede">
-              I founded this 501(a) nonprofit to fight elder scams through workshops and digital tools, and led a
-              35-member student team. HASS is its hardware arm, built under the name Click With
-              Confidence SafeShield for the same audience: adults 60 and older.
+              Most scam advice assumes you’re comfortable with technology. I started Click With Confidence for the
+              people who aren’t—workshops, a website, a Chrome extension that scores an email 0–100 for fraud,
+              and a 35-member student team to run it all. 2,500+ seniors and 50+ presentations later, HASS is its
+              hardware arm, built under the name Click With Confidence SafeShield.
             </p>
             <a className="btn-dark" href="https://clickwithconfidence.org" target="_blank" rel="noopener noreferrer">
               clickwithconfidence.org <span aria-hidden="true">↗</span>

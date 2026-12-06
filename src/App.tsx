@@ -1,5 +1,6 @@
 import FloorplanScene from "./components/FloorplanScene";
 import Nav from "./components/Nav";
+import { useTab } from "./hooks";
 import About from "./sections/About";
 import Research from "./sections/Research";
 import Hass from "./sections/Hass";
@@ -9,19 +10,24 @@ import Community from "./sections/Community";
 import Resume from "./sections/Resume";
 
 export default function App() {
+  const tab = useTab();
   return (
     <>
-      <a className="skip" href="#about">Skip to content</a>
-      <Nav />
-      <main>
-        <FloorplanScene />
-        <About />
-        <Hass />
-        <Research />
-        <PhaseCore />
-        <Build />
-        <Community />
-        <Resume />
+      <a className="skip" href="#main">Skip to content</a>
+      <Nav tab={tab} />
+      <main id="main" key={tab} className="page">
+        {tab === "home" && (
+          <>
+            <FloorplanScene />
+            <About />
+          </>
+        )}
+        {tab === "hass" && <Hass />}
+        {tab === "research" && <Research />}
+        {tab === "phasecore" && <PhaseCore />}
+        {tab === "robotics" && <Build />}
+        {tab === "community" && <Community />}
+        {tab === "background" && <Resume />}
       </main>
       <footer className="foot" id="contact">
         <div className="wrap">
@@ -31,11 +37,11 @@ export default function App() {
           </a>
           <div className="foot-links">
             <a href="https://clickwithconfidence.org" target="_blank" rel="noopener noreferrer">clickwithconfidence.org ↗</a>
-            <a href="#top">Back to the floorplan ↑</a>
+            <a href="#/home">Home ↑</a>
           </div>
           <p className="foot-fine">
-            Set in Helvetica Neue LT Pro and Minion Pro. The opening animation places the 100 real macros of the
-            GSRC n100 floorplanning benchmark.
+            Set in Helvetica Neue LT Pro and Minion Pro. The opening animation places the 100 real blocks of the GSRC
+            n100 floorplanning benchmark.
           </p>
         </div>
       </footer>

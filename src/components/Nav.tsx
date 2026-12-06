@@ -1,17 +1,7 @@
 import { useEffect, useState } from "react";
-import { usePageProgress, useTheme } from "../hooks";
+import { TABS, TabId, useTheme } from "../hooks";
 
-const LINKS = [
-  ["HASS", "#hass"],
-  ["Research", "#research"],
-  ["PhaseCore", "#phasecore"],
-  ["Build", "#build"],
-  ["Community", "#community"],
-  ["Skills", "#resume"],
-];
-
-export default function Nav() {
-  const p = usePageProgress();
+export default function Nav({ tab }: { tab: TabId }) {
   const [theme, toggle] = useTheme();
   const [solid, setSolid] = useState(false);
   useEffect(() => {
@@ -22,15 +12,14 @@ export default function Nav() {
   }, []);
   return (
     <header className={`nav ${solid ? "solid" : ""}`}>
-      <div className="nav-rule" style={{ transform: `scaleX(${p})` }} />
-      <a href="#top" className="nav-mark" aria-label="Viraj Shah, back to top">
+      <a href="#/home" className="nav-mark" aria-label="Viraj Shah, home">
         <span>VS</span>
         <b>Viraj Shah</b>
       </a>
       <nav aria-label="Sections">
-        {LINKS.map(([l, h]) => (
-          <a key={h} href={h}>
-            {l}
+        {TABS.map(([id, label]) => (
+          <a key={id} href={`#/${id}`} className={tab === id ? "on" : ""} aria-current={tab === id ? "page" : undefined}>
+            {label}
           </a>
         ))}
       </nav>

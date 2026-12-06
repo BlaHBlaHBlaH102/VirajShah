@@ -72,20 +72,19 @@ export default function Research() {
         <div className="two-col">
           <Reveal className="prose">
             <p className="drop">
-              An IEEE Spectrum article argued that <em>AI alone isn’t ready for chip design</em>. That leaves a
-              better question than “can AI replace the floorplanner?” It is: <b>how should AI assist it?</b>
+              An IEEE Spectrum article argued that <em>AI alone isn’t ready for chip design</em>. Fair—but that
+              leaves a better question than “can AI replace the floorplanner?” It’s <b>how should AI assist it?</b>
             </p>
             <p>
-              Rather than let a neural network rebuild the whole pipeline, I helped test the opposite: keep
-              three classical floorplanners exactly as they are and let learning enter at only two points,
-              where the search <b>decides</b> what to try next (π) and where it <b>estimates</b> how good a
-              candidate is (Q). Everything else, representation, decoder, objective, stays fixed, so any
-              difference is attributable to the learned part.
+              So we kept three classical floorplanners exactly as they were and opened only two doors for
+              learning: where the search <b>decides</b> what to try next (π), and where it <b>estimates</b> how
+              good a candidate is before paying to evaluate it (Q). Representation, decoder, objective—all
+              fixed. Any difference belongs to the learned part.
             </p>
             <p>
-              Reviewing more than twenty prior floorplanning studies is what exposed that shared structure:
-              propose, evaluate, update. The split gives the field a vocabulary for comparing AI-assisted
-              floorplanners.
+              Reading more than twenty prior studies is what exposed the shared skeleton underneath them:
+              propose, evaluate, update. That split is the part we hope sticks—a common vocabulary for
+              comparing AI-assisted floorplanners.
             </p>
           </Reveal>
           <Reveal delay={100} className="matrix" >
@@ -159,10 +158,9 @@ export default function Research() {
         <Reveal className="mycontrib">
           <h3>What I did</h3>
           <p>
-            I wrote and ran code for the project’s learned estimators (including the MLP estimator addition),
-            built the scripts that average and compare Q, π and Q+π across seeds and budgets, and produced the
-            analysis and figures. The scroll animation at the top of this page uses the same GSRC n100
-            benchmark the experiments run on.
+            I wrote code for the learned estimators (including the MLP estimator addition), built the scripts that
+            average and compare Q, π and Q+π across seeds and budgets, and produced the analysis and figures.
+            The scroll animation on the home tab uses the same GSRC n100 benchmark our experiments run on.
           </p>
         </Reveal>
       </div>

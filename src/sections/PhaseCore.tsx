@@ -102,14 +102,15 @@ export default function PhaseCore() {
         </div>
         <div className="phase-copy">
           <Reveal>
-            <p className="kicker">BP AFS Global STEM Innovators · University of Chicago · 2026</p>
+            <p className="kicker">BP AFS Global STEM Innovators · University of Illinois Chicago · 2026</p>
             <h2 className="phase-title">
               Phase<em>Core</em>
             </h2>
             <p className="lede">
-              <i>“AI shouldn’t cost a community its clean water.”</i> Our team of four designed a 3D-IC where
-              cooling is built into the stack: chiplets separated by thermal layers with phase-change
-              microchannels, in a sealed loop that consumes and releases no water.
+              In Apex, NC, residents are fighting a data center because the town is in a drought. Our
+              answer, from a team of four: <i>“AI shouldn’t cost a community its clean water.”</i> We designed a
+              3D-IC with the cooling built into the stack—chiplets separated by thermal layers, with
+              phase-change microchannels in a sealed loop that takes in and gives off no water.
             </p>
           </Reveal>
           <Reveal delay={100}>

@@ -85,3 +85,33 @@ export function useTheme() {
   }, [theme]);
   return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark"))] as const;
 }
+
+export const TABS = [
+  ["home", "Home"],
+  ["hass", "HASS"],
+  ["research", "Research"],
+  ["phasecore", "PhaseCore"],
+  ["robotics", "Robotics & Builds"],
+  ["community", "Community"],
+  ["background", "Background"],
+] as const;
+export type TabId = (typeof TABS)[number][0];
+
+const parse = (): TabId => {
+  const h = window.location.hash.replace(/^#\/?/, "");
+  return (TABS.find(([id]) => id === h)?.[0] ?? "home") as TabId;
+};
+
+/** Hash-routed sub-tabs: #/hass, #/research ... Scrolls to top on change. */
+export function useTab() {
+  const [tab, setTab] = useState<TabId>(() => parse());
+  useEffect(() => {
+    const on = () => {
+      setTab(parse());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", on);
+    return () => window.removeEventListener("hashchange", on);
+  }, []);
+  return tab;
+}
