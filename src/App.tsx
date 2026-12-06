@@ -8,6 +8,7 @@ import PhaseCore from "./sections/PhaseCore";
 import Build from "./sections/Build";
 import Community from "./sections/Community";
 import Resume from "./sections/Resume";
+import Photography from "./sections/Photography";
 
 export default function App() {
   const tab = useTab();
@@ -26,6 +27,7 @@ export default function App() {
         {tab === "research" && <Research />}
         {tab === "phasecore" && <PhaseCore />}
         {tab === "robotics" && <Build />}
+        {tab === "photography" && <Photography />}
         {tab === "community" && <Community />}
         {tab === "background" && <Resume />}
       </main>

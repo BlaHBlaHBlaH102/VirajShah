@@ -1,5 +1,18 @@
 import { Reveal, Stat } from "../components/Reveal";
 
+const DECKS = [
+  "What is Click With Confidence?",
+  "Tech support scams",
+  "Grandparent scams",
+  "Romance scams",
+  "IRS scams",
+  "DMV scams",
+  "Charity scams",
+  "Lottery & sweepstakes scams",
+  "AI deepfakes",
+  "QR code tampering",
+];
+
 const LEAD = [
   ["Troop 216, Boy Scouts", "Troop-wide Senior Patrol Leader for 300+ scouts, plus Assistant SPL, Troop Guide to 14 younger scouts, Summer-camp SPL for 200+ scouts at Durant (Honor Troop), and Court of Honor MC for 120+."],
   ["FBLA", "VP of Service; National Champion, 10th in Intro to Information Technology; 1st at Regionals, 3rd at States. Built the chapter’s Service Dashboard."],
@@ -40,6 +53,19 @@ export default function Community() {
           <Stat value={2000} suffix="+" label="Volunteer hours" />
           <Stat value={35} suffix="+" label="Student members led" />
         </div>
+
+        <Reveal>
+          <h3 className="sub-h">The workshop library</h3>
+          <p className="lede">
+            Ten slide decks I built for Click With Confidence workshops, one per scam, plus an introduction to the
+            organization.
+          </p>
+          <ul className="decks">
+            {DECKS.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        </Reveal>
 
         <Reveal>
           <h3 className="sub-h">Leadership</h3>

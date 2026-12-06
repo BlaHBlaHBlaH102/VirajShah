@@ -427,3 +427,21 @@ button{font:inherit;color:inherit}
   .stack .slab{opacity:1;transform:none}
   .hass-badge img,.chan line,.scene-cue i,.plate{animation:none}
 }
+
+/* ───────── Photography ───────── */
+.ph-links a{font-family:var(--ex);font-weight:500;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1.5px solid var(--accent);padding-bottom:3px}
+.gallery{columns:3 340px;column-gap:clamp(12px,1.6vw,22px);margin-top:clamp(40px,5vw,72px)}
+.shot{break-inside:avoid;margin:0 0 clamp(12px,1.6vw,22px);position:relative}
+.shot button{display:block;width:100%;height:100%;padding:0;border:0;background:var(--wash);cursor:zoom-in;overflow:hidden;border-radius:2px}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.shot button:hover img{transform:scale(1.03)}
+.shot figcaption{font-family:var(--ex);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.gallery-note{font-family:var(--ex);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:12px 0 0}
+.lb-photo{max-width:94vw;max-height:84vh;padding:0 !important;background:none !important;object-fit:contain}
+.lb-cap{position:absolute;bottom:3vh;left:0;right:0;text-align:center;margin:0;font-family:var(--ex);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#F2EDE1}
+
+/* ───────── Community decks, build ad ───────── */
+.decks{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:0 28px;counter-reset:d}
+.decks li{counter-increment:d;border-top:1px solid var(--rule);padding:12px 0;font-family:var(--cn);font-weight:700;text-transform:uppercase;font-size:19px;line-height:1.1}
+.decks li::before{content:counter(d,decimal-leading-zero);font-family:var(--ex);font-weight:500;font-size:10.5px;letter-spacing:.16em;color:var(--accent);margin-right:12px;vertical-align:2px}
+.build-img{width:100%;max-width:300px;border-radius:3px;box-shadow:var(--shadow);margin-top:6px}

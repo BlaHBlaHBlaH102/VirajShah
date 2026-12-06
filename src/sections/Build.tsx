@@ -40,8 +40,8 @@ const BUILDS: [string, string, string, string][] = [
   [
     "Elite Build Labs",
     "A custom-PC business I founded: 50+ clients, spec to benchmark. Its sibling, Nexus Sports Photography, shoots athletes.",
-    "",
-    "",
+    "ebl-ad",
+    "See the ad",
   ],
   [
     "PrePaze Academy curriculum",
@@ -119,10 +119,14 @@ export default function Build() {
               <span className="build-n">{String(i + 1).padStart(2, "0")}</span>
               <h4>{t}</h4>
               <p>{d}</p>
-              {h && (
-                <a href={h} target="_blank" rel="noopener noreferrer">
-                  {l} ↗
-                </a>
+              {h === "ebl-ad" ? (
+                <img className="build-img" src={`${base}img/ebl-ad.jpg`} alt="Elite Build Labs advertisement: custom-built PCs, 100% bespoke" loading="lazy" />
+              ) : (
+                h && (
+                  <a href={h} target="_blank" rel="noopener noreferrer">
+                    {l} ↗
+                  </a>
+                )
               )}
             </Reveal>
           ))}
@@ -136,7 +140,7 @@ export default function Build() {
           <ul>
             <li><b>Woodworking &amp; woodturning.</b></li>
             <li>
-              <b>Photography.</b> I run{" "}
+              <b>Photography.</b> See the <a href="#/photography">California gallery</a>. I run{" "}
               <a href="http://sites.google.com/view/virajshahphotography" target="_blank" rel="noopener noreferrer">Viraj Shah Photography</a>{" "}
               and shoot athletes through Nexus Sports Photography.
             </li>

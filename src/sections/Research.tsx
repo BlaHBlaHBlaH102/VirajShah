@@ -30,6 +30,14 @@ const FIGS: Fig[] = [
     source: "From the paper · Parquet-1 on GSRC n50 / n100 / n200",
   },
   {
+    id: "poster",
+    tab: "The poster",
+    src: "eda-poster.jpg",
+    title: "Research poster.",
+    caption: "The poster for the study: background, setup, the Q and π configurations, and results across data budgets.",
+    source: "Viraj Shah, Fin Amin, Paul D. Franzon",
+  },
+  {
     id: "f1",
     tab: "Why now",
     src: "paper-fig1-growth.png",

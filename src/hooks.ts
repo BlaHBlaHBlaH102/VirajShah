@@ -92,6 +92,7 @@ export const TABS = [
   ["research", "Research"],
   ["phasecore", "PhaseCore"],
   ["robotics", "Robotics & Builds"],
+  ["photography", "Photography"],
   ["community", "Community"],
   ["background", "Background"],
 ] as const;
