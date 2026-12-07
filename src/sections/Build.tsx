@@ -39,7 +39,7 @@ const BUILDS: [string, string, string, string][] = [
   ],
   [
     "Elite Build Labs",
-    "A custom-PC business I founded: 50+ clients, spec to benchmark. Its sibling, Nexus Sports Photography, shoots athletes.",
+    "My custom-PC business. I’ve taken 50+ clients from spec to benchmark. I also have a sister business, Nexus Sports Photography, which shoots athletes.",
     "ebl-ad",
     "See the ad",
   ],
@@ -76,8 +76,7 @@ export default function Build() {
             </div>
             <h3>FIRST Robotics Competition</h3>
             <p>
-              Most of my robotics happens before a match: CAD, a drivetrain that has to survive a regional, a power
-              system that can’t brown out mid-game. I led drivetrain and powertrain design for FRC 435, and I’m on the
+              Most of my robotics work happens before a match, in CAD and on the drivetrain and power system. I led drivetrain and powertrain design for FRC 435, and I’m on the
               mechanical team for FRC 9032, the RoboWhales, whose 2026 robot, Cyclone, has swerve drive and shoots on
               the move. I also raised $1,000+ to keep the teams on the field.
             </p>
@@ -138,7 +137,7 @@ export default function Build() {
         <Reveal className="offclock">
           <p className="kicker">Off the clock</p>
           <h3 className="display-serif">
-            Hands in <em>wood</em>, eyes on a <em>lens</em>, fingers on a <em>keyboard</em>.
+            I also turn <em>wood</em>, take <em>photos</em> and play <em>piano</em>.
           </h3>
           <ul>
             <li><b>Woodworking &amp; woodturning.</b></li>

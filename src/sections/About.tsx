@@ -2,7 +2,7 @@ import { Reveal } from "../components/Reveal";
 
 const INDEX = [
   ["01", "HASS", "An FPGA between a computer and its router that blocks malicious domains for adults 60+, measured on a real network", "FPGA · Verilog · NCISC / NCSMT", "2025–26", "#/hass"],
-  ["02", "AI-assisted floorplanning", "A controlled study of where learning helps classical chip-floorplanning algorithms", "Research · EDA · ISQED", "2025–26", "#/research"],
+  ["02", "AI-assisted floorplanning", "A study of where machine learning helps classical chip-floorplanning algorithms", "Research · EDA · ISQED", "2025–26", "#/research"],
   ["03", "PhaseCore", "A closed-loop, water-free cooling design for 3D-IC AI compute, with an economic model and a prototype", "3D-IC · BP AFS Global STEM Innovators", "2026", "#/phasecore"],
   ["04", "Robotics & builds", "Drivetrain lead on FRC 435, mechanical team on FRC 9032, plus a formaldehyde detector, a malaria microscope and custom PCs", "FRC · CAD · Sensors · Duke Ignite", "2021–26", "#/robotics"],
   ["05", "Photography", "A Tanzania safari and a California coast-to-Yosemite run, plus athlete photography", "Canon EOS Rebel T4i · Nexus Sports Photography", "2025–26", "#/photography"],
@@ -23,20 +23,15 @@ export default function About() {
             <Reveal>
               <p className="kicker">Maker portfolio</p>
               <h2 className="display-serif">
-                I like problems where the <em>physics is real</em> and the <em>user is a person</em>.
+                I like building <em>hardware</em> that <em>people</em> actually use.
               </h2>
             </Reveal>
             <Reveal delay={120}>
               <p className="lede">
-                My FPGA passed every simulated test and saw nothing on the real network. The parser was dropping
-                the first byte of every frame—four detection engines, all blind, all green in simulation. That’s
-                most of what I build: things that look perfect on paper until they meet a real router, a real
-                deadline, or a real person over 60 who just wants to check their email.
+                My FPGA passed every simulated test, then saw nothing on the real network. The parser was dropping the first byte of every frame, so all four detection engines were blind while the simulation said they were fine. I’ve learned not to trust a design until it has run on a real router, in front of the person who’s going to use it.
               </p>
               <p className="lede">
-                So I build them, break them, and write down what I measured. What follows is the proof: an FPGA
-                firewall, a chip-floorplanning study, a water-free cooling design, robots on two teams, and a
-                nonprofit that has taught 2,500+ seniors to spot a scam.
+                Below are an FPGA firewall, a study on chip floorplanning, a water-free cooling design, my work on two robotics teams, and the nonprofit where we’ve taught 2,500+ seniors to spot scams.
               </p>
             </Reveal>
           </div>

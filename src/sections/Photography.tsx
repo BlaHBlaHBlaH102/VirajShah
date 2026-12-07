@@ -75,12 +75,11 @@ export default function Photography() {
         <Reveal>
           <p className="kicker">Photography</p>
           <h2 className="display-xl">
-            Eyes on a <em>lens</em>
+            Through the <em>lens</em>
           </h2>
           <p className="lede">
-            Engineering teaches you to measure things; a camera teaches you to notice them. I run Viraj Shah
-            Photography, and Nexus Sports Photography covers athletes. Two trips below: a safari in Tanzania, shot
-            on a Canon EOS Rebel T4i, and a run up the California coast to Yosemite.
+            I run Viraj Shah
+            Photography, and Nexus Sports Photography covers athletes. The photos below are from two trips: a safari in Tanzania, shot on a Canon EOS Rebel T4i, and a drive up the California coast to Yosemite.
           </p>
           <p className="ph-links">
             <a href="http://sites.google.com/view/virajshahphotography" target="_blank" rel="noopener noreferrer">

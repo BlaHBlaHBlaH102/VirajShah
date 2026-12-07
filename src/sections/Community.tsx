@@ -32,10 +32,7 @@ export default function Community() {
               Click With <em>Confidence</em>
             </h2>
             <p className="lede">
-              Most scam advice assumes you’re comfortable with technology. I started Click With Confidence for the
-              people who aren’t—workshops, a website, a Chrome extension that scores an email 0–100 for fraud,
-              and a 35-member student team to run it all. 2,500+ seniors and 50+ presentations later, HASS is its
-              hardware arm, built under the name Click With Confidence SafeShield.
+              Most scam advice assumes you’re comfortable with technology. I started Click With Confidence for people who aren’t. We run workshops and a website, built a Chrome extension that scores an email from 0 to 100 for fraud, and now have a team of 35 students. So far we’ve given 50+ presentations and reached 2,500+ seniors. HASS is our hardware project, built under the name Click With Confidence SafeShield.
             </p>
             <a className="btn-dark" href="https://clickwithconfidence.org" target="_blank" rel="noopener noreferrer">
               clickwithconfidence.org <span aria-hidden="true">↗</span>

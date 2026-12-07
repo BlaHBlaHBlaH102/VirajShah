@@ -33,7 +33,7 @@ export default function App() {
       </main>
       <footer className="foot" id="contact">
         <div className="wrap">
-          <p className="kicker">Let’s build something</p>
+          <p className="kicker">Get in touch</p>
           <a className="foot-mail" href="mailto:shahviraj918@gmail.com">
             shahviraj918@gmail.com
           </a>

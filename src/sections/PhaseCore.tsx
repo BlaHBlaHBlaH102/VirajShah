@@ -107,10 +107,7 @@ export default function PhaseCore() {
               Phase<em>Core</em>
             </h2>
             <p className="lede">
-              In Apex, NC, residents are fighting a data center because the town is in a drought. Our
-              answer, from a team of four: <i>“AI shouldn’t cost a community its clean water.”</i> We designed a
-              3D-IC with the cooling built into the stack—chiplets separated by thermal layers, with
-              phase-change microchannels in a sealed loop that takes in and gives off no water.
+              In Apex, NC, residents are fighting a data center because the town is in a drought. My team of four believes <i>“AI shouldn’t cost a community its clean water.”</i> We designed a 3D-IC with the cooling built into the stack. Thermal layers separate the chiplets, and their phase-change microchannels run in a sealed loop that takes in and gives off no water.
             </p>
           </Reveal>
           <Reveal delay={100}>

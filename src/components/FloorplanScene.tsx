@@ -317,7 +317,7 @@ export default function FloorplanScene() {
             <span>Viraj</span>
             <span>Shah</span>
           </h1>
-          <p className="scene-tag">I build things, break them, and write down what I measured.</p>
+          <p className="scene-tag">I build hardware, test it, and write down what I measure.</p>
           <p className="scene-meta">Cary, North Carolina · Green Level High School ’28</p>
         </div>
 
@@ -328,31 +328,25 @@ export default function FloorplanScene() {
 
         <div className="scene-caps">
           <div className="cap" data-from="0.13" data-to="0.36">
-            <span className="cap-n">01 — Lots of pieces</span>
+            <span className="cap-n">01 · The pieces</span>
             <h2>
-              Robots. An FPGA.
-              <br />
-              <em>A nonprofit.</em>
+              Robots, an FPGA <br /> <em>and a nonprofit</em>
             </h2>
-            <p>A research paper, a piano, a lathe. They don’t look like they belong in the same drawer.</p>
+            <p>Plus a research paper, a piano and a lathe. I know it’s an odd mix.</p>
           </div>
           <div className="cap" data-from="0.38" data-to="0.64">
-            <span className="cap-n">02 — The habit</span>
+            <span className="cap-n">02 · Placement</span>
             <h2>
-              Fit them tight.
-              <br />
-              <em>Keep wires short.</em>
+              Packing blocks, <br /> <em>shortening wires</em>
             </h2>
-            <p>Every project I take on gets the same treatment: no wasted space, and the parts that talk to each other sit close.</p>
+            <p>A floorplanner has to fit every block on the chip without wasting space, and keep connected blocks close together.</p>
           </div>
           <div className="cap" data-from="0.66" data-to="0.88">
-            <span className="cap-n">03 — It fits</span>
+            <span className="cap-n">03 · Placed</span>
             <h2>
-              One person.
-              <br />
-              <em>Zero overlaps.</em>
+              100 blocks, <br /> <em>no overlaps</em>
             </h2>
-            <p>These are the 100 real blocks of a chip-floorplanning benchmark, the same one my research runs on.</p>
+            <p>These are the real blocks from GSRC n100, one of the benchmarks in my floorplanning research.</p>
           </div>
           <div className="cap cap-last" data-from="0.9" data-to="1.01">
             <span className="cap-n">Now the work</span>

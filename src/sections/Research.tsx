@@ -83,19 +83,13 @@ export default function Research() {
         <div className="two-col">
           <Reveal className="prose">
             <p className="drop">
-              An IEEE Spectrum article argued that <em>AI alone isn’t ready for chip design</em>. Fair—but that
-              leaves a better question than “can AI replace the floorplanner?” It’s <b>how should AI assist it?</b>
+              I read an IEEE Spectrum article arguing that <em>AI alone isn’t ready for chip design</em>. I think that’s fair. It left me wondering <b>how AI should help</b> the floorplanners we already have.
             </p>
             <p>
-              So we kept three classical floorplanners exactly as they were and opened only two doors for
-              learning: where the search <b>decides</b> what to try next (π), and where it <b>estimates</b> how
-              good a candidate is before paying to evaluate it (Q). Representation, decoder, objective—all
-              fixed. Any difference belongs to the learned part.
+              We took three classical floorplanners and let learning into only two places: where the search <b>decides</b> what to try next (π), and where it <b>estimates</b> how good a candidate is before paying to evaluate it (Q). We kept the representation, decoder and objective fixed, so any difference comes from the learned part.
             </p>
             <p>
-              Reading more than twenty prior studies is what exposed the shared skeleton underneath them:
-              propose, evaluate, update. That split is the part we hope sticks—a common vocabulary for
-              comparing AI-assisted floorplanners.
+              After reading more than twenty earlier studies, I noticed they all follow the same loop: propose, evaluate, update. We hope splitting it into π and Q gives people a shared way to compare AI-assisted floorplanners.
             </p>
           </Reveal>
           <Reveal delay={100} className="matrix" >
@@ -139,9 +133,9 @@ export default function Research() {
 
         <div className="findings">
           {[
-            ["Early, learning wins.", "When the evaluation budget is small, Q+π beats the baseline by wide margins. As the budget grows, classical search catches up and, for Parquet-1 and GAPE, matches Q+π with less."],
-            ["π steers, Q saves.", "Q spends the same budget more selectively by skipping unpromising candidates. π changes the trajectory itself, and on sequence pairs it moved final quality more on five of eight benchmarks."],
-            ["Not uniformly beneficial.", "GAPE traded 3.6–15.8% better HPWL for 13.7–41.9% worse area on the industrial circuits. The payoff depends on the algorithm, the metric and the budget, which is the point of the study."],
+            ["Learning helps most early on.", "When the evaluation budget is small, Q+π beats the baseline by wide margins. As the budget grows, classical search catches up and, for Parquet-1 and GAPE, matches Q+π with less."],
+            ["Q and π do different jobs.", "Q spends the same budget more selectively by skipping unpromising candidates. π changes the trajectory itself, and on sequence pairs it moved final quality more on five of eight benchmarks."],
+            ["It doesn’t always help.", "GAPE traded 3.6–15.8% better HPWL for 13.7–41.9% worse area on the industrial circuits. Whether learning pays off depends on the algorithm, the metric and the budget."],
           ].map(([h, p], i) => (
             <Reveal key={h} delay={i * 90} className="finding">
               <span className="finding-n">0{i + 1}</span>

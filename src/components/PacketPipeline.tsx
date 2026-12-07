@@ -236,7 +236,7 @@ export default function PacketPipeline() {
           </button>
         </div>
         <div className="pipe-read" aria-live="polite">
-          {last ? <span><b>{KINDS[last].label}</b> — {KINDS[last].sub}</span> : <span>Send traffic through the device.</span>}
+          {last ? <span><b>{KINDS[last].label}</b>: {KINDS[last].sub}</span> : <span>Send traffic through the device.</span>}
         </div>
         <div className="pipe-counts">
           <div><b>{counts.fwd}</b><span>forwarded</span></div>

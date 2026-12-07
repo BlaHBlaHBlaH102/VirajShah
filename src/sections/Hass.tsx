@@ -14,7 +14,7 @@ const ENGINES = [
 ];
 
 const FIGS: Fig[] = [
-  { id: "bd", tab: "Block diagram", src: "hass_internals.png", title: "HASS Simplified Block Diagram.", caption: "Four engines inspect every inbound frame at once; a verdict decides what reaches the computer.", source: "Figure by the author" },
+  { id: "bd", tab: "Block diagram", src: "hass_internals.png", title: "HASS Simplified Block Diagram.", caption: "Four engines inspect every inbound frame at once, and their verdict decides what reaches the computer.", source: "Figure by the author" },
   { id: "topo", tab: "Topology", src: "hass_pipeline.png", title: "HASS Network Topology Diagram.", caption: "HASS sits inline between the computer and the router, so all inbound traffic passes through it.", source: "Figure by the author" },
   { id: "phys", tab: "Wiring", src: "hass_physical_layout.png", title: "HASS Physical Layout Diagram.", caption: "Arty A7-100T to a 512K×16 SRAM on a DIP adapter, two LAN8720A Ethernet PHYs, and the WS2812B alert strip.", source: "Figure by the author" },
   { id: "upd", tab: "Update pipeline", src: "hass_update_pipeline.png", title: "HASS Update Pipeline Diagram.", caption: "A nightly signed manifest. Any failed check keeps the current table in use.", source: "Figure by the author" },
@@ -64,7 +64,7 @@ function Bars() {
 }
 
 const BUGS = [
-  ["Simulation passed. The board was blind.", "The parser dropped the first byte of every frame, so all four engines saw nothing on real traffic while every simulated test passed. I found it by comparing the FPGA’s internal counters, read over JTAG/VIO, with what my laptop predicted for each test phase."],
+  ["It passed simulation and failed on the board", "The parser dropped the first byte of every frame, so all four engines saw nothing on real traffic while every simulated test passed. I found it by comparing the FPGA’s internal counters, read over JTAG/VIO, with what my laptop predicted for each test phase."],
   ["My first sinkhole didn’t work.", "I dropped the DNS reply and forged one from firmware, but the forged answer came from the gateway’s address, not the router the client asked. The fix was to rewrite the router’s own reply in flight."],
   ["50 hostnames, then 3,000.", "A dense signature table fit only about 50 names in the board’s SRAM. Redesigning it as a compressed sparse double array brought that to roughly 3,000–3,100."],
 ];
@@ -81,10 +81,7 @@ export default function Hass() {
               <small>Hardware Accelerated Security System</small>
             </h2>
             <p className="lede">
-              A pop-up says your computer is infected and helpfully lists a phone number. Antivirus only reacts
-              after a payload runs—by then it’s late. HASS is an FPGA that sits between the computer and the
-              router and stops the bad lookup <b>before it resolves</b>. No install, no setup, and a warning
-              page written for the person actually reading it.
+              A pop-up says your computer is infected and helpfully gives you a phone number to call. Antivirus only reacts once a payload runs, which can be too late. HASS is an FPGA that sits between the computer and the router and stops the bad lookup <b>before it resolves</b>. There’s nothing to install or set up, and the warning page is written for older adults.
             </p>
             <ul className="facts">
               <li><b>$7.7B</b> lost by seniors, as reported to the FBI IC3 alone</li>
@@ -135,7 +132,7 @@ export default function Hass() {
         </Reveal>
 
         <Reveal>
-          <h3 className="sub-h">What the board taught me</h3>
+          <h3 className="sub-h">Three things that broke</h3>
         </Reveal>
         <div className="bugs">
           {BUGS.map(([h, p], i) => (
@@ -156,11 +153,11 @@ export default function Hass() {
         </Reveal>
 
         <Reveal className="limits">
-          <h3>Honest limits</h3>
+          <h3>Limitations</h3>
           <p>
             HASS inspects DNS and connection rates, not encrypted contents, so DNS-over-HTTPS would bypass it.
             It holds about 3,000 hostnames, runs at 100 Mbit/s, and the entropy engine misses dictionary-word
-            DGAs such as simda. Beaconing detection wasn’t tested. Next: a gigabit version and a word-aware check.
+            DGAs such as simda. I haven’t tested beaconing detection. Next, I want to build a gigabit version and a check that can catch dictionary words.
           </p>
         </Reveal>
       </div>
