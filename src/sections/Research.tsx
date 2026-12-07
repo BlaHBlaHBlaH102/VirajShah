@@ -74,6 +74,9 @@ export default function Research() {
           <p className="paper-by">
             <b>Viraj Shah</b>, Fin Amin, Paul D. Franzon
             <span>Conducted with Dr. Paul Franzon (NC State ECE) and Dr. Fin Amin (MIT Lincoln Laboratory / Harvard SEAS)</span>
+            <span>
+              <a href={`${import.meta.env.BASE_URL}figures/eda-poster.jpg`} target="_blank" rel="noopener noreferrer">View the earlier symposium poster ↗</a>
+            </span>
           </p>
         </Reveal>
 

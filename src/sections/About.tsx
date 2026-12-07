@@ -1,7 +1,7 @@
 import { Reveal } from "../components/Reveal";
 
 const INDEX = [
-  ["01", "HASS", "An FPGA between a computer and its router that blocks malicious domains for adults 60+, measured on a real network", "FPGA · Verilog · Regeneron ISEF", "2025–26", "#/hass"],
+  ["01", "HASS", "An FPGA between a computer and its router that blocks malicious domains for adults 60+, measured on a real network", "FPGA · Verilog · NCISC / NCSMT", "2025–26", "#/hass"],
   ["02", "AI-assisted floorplanning", "A controlled study of where learning helps classical chip-floorplanning algorithms", "Research · EDA · ISQED", "2025–26", "#/research"],
   ["03", "PhaseCore", "A closed-loop, water-free cooling design for 3D-IC AI compute, with an economic model and a prototype", "3D-IC · BP AFS Global STEM Innovators", "2026", "#/phasecore"],
   ["04", "Robotics & builds", "Drivetrain lead on FRC 435, mechanical team on FRC 9032, plus a formaldehyde detector, a malaria microscope and custom PCs", "FRC · CAD · Sensors · Duke Ignite", "2021–26", "#/robotics"],

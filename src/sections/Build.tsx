@@ -119,6 +119,9 @@ export default function Build() {
               <span className="build-n">{String(i + 1).padStart(2, "0")}</span>
               <h4>{t}</h4>
               <p>{d}</p>
+              {t === "FormaldeGone" && (
+                <img className="build-img" src={`${base}img/formaldegone.jpg`} alt="FormaldeGone prototype with its LCD showing a formaldehyde reading in PPM" loading="lazy" />
+              )}
               {h === "ebl-ad" ? (
                 <img className="build-img" src={`${base}img/ebl-ad.jpg`} alt="Elite Build Labs advertisement: custom-built PCs, 100% bespoke" loading="lazy" />
               ) : (

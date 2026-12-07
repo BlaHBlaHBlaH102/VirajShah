@@ -75,7 +75,7 @@ export default function Hass() {
       <div className="wrap">
         <div className="hass-head">
           <Reveal className="hass-head-copy">
-            <p className="kicker">Flagship project · Regeneron ISEF</p>
+            <p className="kicker">Flagship project · Submitted to NCISC / NCSMT</p>
             <h2 className="hass-title">
               HASS
               <small>Hardware Accelerated Security System</small>
@@ -90,9 +90,10 @@ export default function Hass() {
               <li><b>$7.7B</b> lost by seniors, as reported to the FBI IC3 alone</li>
               <li><b>up to $119.5B</b> FTC estimate for adults 60+ in 2025, after underreporting</li>
             </ul>
+            <p className="stack-line">Next submissions: JSHS · NCSEF · NCSAS · iFORE</p>
           </Reveal>
-          <Reveal delay={150} className="hass-badge">
-            <img src={`${base}img/hass-badge.png`} alt="HASS badge: Hardware Accelerated Security System, Regeneron International Science and Engineering Fair" />
+          <Reveal delay={150} className="hass-photo">
+            <img src={`${base}img/hass-board.jpg`} alt="The HASS prototype: an Arty A7 FPGA board wired to an SRAM adapter and two Ethernet PHY modules" />
           </Reveal>
         </div>
 

@@ -15,7 +15,7 @@ const DECKS = [
 
 const LEAD = [
   ["Troop 216, Boy Scouts", "Troop-wide Senior Patrol Leader for 300+ scouts, plus Assistant SPL, Troop Guide to 14 younger scouts, Summer-camp SPL for 200+ scouts at Durant (Honor Troop), and Court of Honor MC for 120+."],
-  ["FBLA", "VP of Service; National Champion, 10th in Intro to Information Technology; 1st at Regionals, 3rd at States. Built the chapter’s Service Dashboard."],
+  ["FBLA", "VP of Service; 10th at Nationals in Intro to Information Technology; 1st at Regionals, 3rd at States. Built the chapter’s Service Dashboard."],
   ["Student Council", "Class representative; raised $3,500+ for No Kid Hungry and organized schoolwide events."],
   ["TED-Ed Student Talks", "Mentored five new members through writing and delivering talks; gave an original TED talk, “The Language Bridge.”"],
   ["Mentoring", "Coached 22 FLL / FLL Jr. students to award-winning state seasons; lead math peer tutor for 20+ students; taught 50+ hours of robotics, AI and PC-building curriculum to 100+ students at PrePaze Academy."],

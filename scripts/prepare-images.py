@@ -3,7 +3,7 @@
 usage: python -I scripts/prepare-images.py <Downloads dir> <team photo dir> <out dir>
 
   Downloads dir   holds VRS_Headshot_PRO.jpg (converted to a black-and-white portrait),
-                  HASS.png and the Spark Jr seal
+                  and the Spark Jr seal
   team photo dir  holds photos downloaded from https://team9032.org:
                     team.jpg   Pembroke/IMG_5160-e.jpg   (Pembroke 2026 district winners)
                     robot-1.jpg Pembroke/Pembroke 2026 Robowhales Day 1-5.jpg
@@ -39,7 +39,7 @@ for name, src in [("team-pembroke.jpg", "team.jpg"), ("robot-1.jpg", "robot-1.jp
         t.thumbnail((1700, 1700))
         t.save(os.path.join(out, name), quality=82, optimize=True, progressive=True)
 
-for o, s in {"hass-badge.png": "HASS.png", "spark-jr.png": "2026 Spark Jr winner seal.png"}.items():
+for o, s in {"spark-jr.png": "2026 Spark Jr winner seal.png"}.items():
     t = Image.open(os.path.join(dl, s))
     t.thumbnail((900, 900))
     t.save(os.path.join(out, o), optimize=True)

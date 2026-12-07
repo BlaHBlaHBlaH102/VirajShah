@@ -120,6 +120,7 @@ export default function PhaseCore() {
               <li><b>Phase-change microchannels</b>De-ionized water flashes to steam at the hot spots; vapor condenses and returns.</li>
               <li><b>Two deliverables</b>A unit-economics model for a 100 MW facility, and a physical 3D-IC prototype of cardboard tiers, etched microchannels and colored cooling lines.</li>
             </ul>
+            <img className="build-img" src={`${import.meta.env.BASE_URL}img/phasecore-proto.jpg`} alt="The PhaseCore prototype: stacked cardboard chip tiers with a thermal layer showing red and blue cooling channels" loading="lazy" />
             <p className="phase-credit">With Luke Liu, Beckett Lim and Violet Sullivan · funded by BP</p>
           </Reveal>
         </div>
