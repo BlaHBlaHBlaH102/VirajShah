@@ -61,7 +61,6 @@ type Piece = {
 export default function FloorplanScene() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const hudRef = useRef<HTMLDivElement>(null);
   const [fp, setFp] = useState<Floorplan | null>(null);
 
   useEffect(() => {
@@ -75,7 +74,6 @@ export default function FloorplanScene() {
     if (!fp) return;
     const wrap = wrapRef.current!;
     const canvas = canvasRef.current!;
-    const hud = hudRef.current!;
     const ctx = canvas.getContext("2d", { alpha: true })!;
     const reduced = prefersReducedMotion();
     const rnd = mulberry32(1337);
@@ -149,9 +147,8 @@ export default function FloorplanScene() {
       } else {
         const capEl = wrap.querySelector<HTMLElement>(".cap");
         const capH = capEl ? capEl.offsetHeight : 220;
-        const hudH = hud.offsetHeight || 90;
         const top = Math.max(138, vh * 0.1);
-        const bottom = vh - hudH - capH - 70;
+        const bottom = vh - capH - 70;
         unit = Math.max(0.3, Math.min((vw * 0.9) / fp.W, (bottom - top) / fp.H));
         ox = (vw - fp.W * unit) / 2;
         oy = top;
@@ -173,35 +170,9 @@ export default function FloorplanScene() {
     cur = target;
     window.addEventListener("scroll", readScroll, { passive: true });
 
-    const q = (s: string) => hud.querySelector<HTMLElement>(s)!;
-    const elHp = q("[data-hpwl]");
-    const elHpBar = q("[data-hpbar]");
-    const elDead = q("[data-dead]");
-    const elPlaced = q("[data-placed]");
-    const elRatio = q("[data-ratio]");
     const caps = Array.from(wrap.querySelectorAll<HTMLElement>("[data-from]"));
     const hero = wrap.querySelector<HTMLElement>("[data-hero]")!;
     const cue = wrap.querySelector<HTMLElement>("[data-cue]")!;
-
-    // Wirelength (HPWL) is still measured from the real netlist for the HUD, but the wires are not drawn.
-    const computeHpwl = () => {
-      let tot = 0;
-      for (const net of fp.nets) {
-        let x0 = 1e9,
-          x1 = -1e9,
-          y0 = 1e9,
-          y1 = -1e9;
-        for (const k of net) {
-          const p = pieces[k];
-          if (p.cx < x0) x0 = p.cx;
-          if (p.cx > x1) x1 = p.cx;
-          if (p.cy < y0) y0 = p.cy;
-          if (p.cy > y1) y1 = p.cy;
-        }
-        tot += x1 - x0 + (y1 - y0);
-      }
-      return tot / unit;
-    };
 
     const place = (p: Piece, t: number, time: number) => {
       const e = easeOut(t);
@@ -212,13 +183,9 @@ export default function FloorplanScene() {
       p.cy = lerp(sy, oy + p.ty * unit, e);
     };
 
-    pieces.forEach((p) => place(p, 1, 0));
-    const hpEnd = computeHpwl();
     pieces.forEach((p) => place(p, 0, 0));
-    const hp0 = computeHpwl();
 
     let raf = 0;
-    let lastHud = 0;
     let frame = 0;
     let placed = 0;
     const draw = (time: number) => {
@@ -236,7 +203,6 @@ export default function FloorplanScene() {
         hero.style.transform = `translate3d(0,${(1 - heroA) * -40}px,0)`;
         hero.style.visibility = heroA < 0.01 ? "hidden" : "visible";
         cue.style.opacity = String(1 - smooth(0, 0.05, p));
-        hud.style.opacity = String(smooth(0.1, 0.18, p));
         for (const c of caps) {
           const a = parseFloat(c.dataset.from!);
           const b = parseFloat(c.dataset.to!);
@@ -320,27 +286,6 @@ export default function FloorplanScene() {
         ctx.restore();
       }
 
-      if (time - lastHud > 100) {
-        lastHud = time;
-        const hp = computeHpwl();
-        let bx0 = 1e9,
-          bx1 = -1e9,
-          by0 = 1e9,
-          by1 = -1e9;
-        for (const pc of pieces) {
-          bx0 = Math.min(bx0, pc.cx - (pc.w * unit) / 2);
-          bx1 = Math.max(bx1, pc.cx + (pc.w * unit) / 2);
-          by0 = Math.min(by0, pc.cy - (pc.h * unit) / 2);
-          by1 = Math.max(by1, pc.cy + (pc.h * unit) / 2);
-        }
-        const bboxA = ((bx1 - bx0) * (by1 - by0)) / (unit * unit);
-        const dead = clamp(1 - sumArea / bboxA);
-        elHp.textContent = Math.round(hp).toLocaleString("en-US");
-        elHpBar.style.transform = `scaleX(${clamp((hp - hpEnd) / (hp0 - hpEnd)) * 0.92 + 0.08})`;
-        elDead.textContent = (dead * 100).toFixed(1) + "%";
-        elPlaced.textContent = `${placed}/${n}`;
-        elRatio.textContent = (hp / hpEnd).toFixed(2) + "×";
-      }
     };
     raf = requestAnimationFrame(draw);
 
@@ -407,7 +352,7 @@ export default function FloorplanScene() {
               <br />
               <em>Zero overlaps.</em>
             </h2>
-            <p>These are the 100 real blocks of a chip-floorplanning benchmark, the same one my research runs on. Watch the numbers.</p>
+            <p>These are the 100 real blocks of a chip-floorplanning benchmark, the same one my research runs on.</p>
           </div>
           <div className="cap cap-last" data-from="0.9" data-to="1.01">
             <span className="cap-n">Now the work</span>
@@ -417,29 +362,6 @@ export default function FloorplanScene() {
           </div>
         </div>
 
-        <div className="hud" ref={hudRef}>
-          <div className="hud-row">
-            <span className="hud-k">Total wire</span>
-            <span className="hud-v" data-hpwl>—</span>
-          </div>
-          <div className="hud-bar" aria-hidden="true">
-            <i data-hpbar />
-          </div>
-          <div className="hud-grid">
-            <div>
-              <span className="hud-k">vs. best</span>
-              <span className="hud-s" data-ratio>—</span>
-            </div>
-            <div>
-              <span className="hud-k">Empty</span>
-              <span className="hud-s" data-dead>—</span>
-            </div>
-            <div>
-              <span className="hud-k">Placed</span>
-              <span className="hud-s" data-placed>—</span>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );
