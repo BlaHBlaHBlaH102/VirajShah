@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Reveal } from "../components/Reveal";
+import type { Shot } from "../components/PhotoSphere";
 
 const base = import.meta.env.BASE_URL;
 
-type Shot = { src: string; cap: string; ar: number };
+// loaded on demand so the 3D library only downloads on this tab
+const PhotoSphere = lazy(() => import("../components/PhotoSphere"));
 
 const TANZANIA: Shot[] = [
   { src: "tz-5173", cap: "Lioness, on the move", ar: 3 / 2 },
@@ -54,6 +56,7 @@ function Gallery({ shots, offset, onOpen }: { shots: Shot[]; offset: number; onO
 
 export default function Photography() {
   const [open, setOpen] = useState<number | null>(null);
+  const [grid, setGrid] = useState(false);
   useEffect(() => {
     if (open === null) return;
     const k = (e: KeyboardEvent) => {
@@ -88,13 +91,27 @@ export default function Photography() {
           </p>
         </Reveal>
 
-        <h3 className="sub-h">Tanzania</h3>
-        <Gallery shots={TANZANIA} offset={0} onOpen={setOpen} />
-        <p className="gallery-note">Tanzania, July 2025.</p>
+        <button className="pbtn ghost sphere-toggle" onClick={() => setGrid((g) => !g)}>
+          {grid ? "View as sphere" : "View as grid"}
+        </button>
+        {grid ? (
+          <>
+            <h3 className="sub-h">Tanzania</h3>
+            <Gallery shots={TANZANIA} offset={0} onOpen={setOpen} />
+            <p className="gallery-note">Tanzania, July 2025.</p>
 
-        <h3 className="sub-h">California</h3>
-        <Gallery shots={CALIFORNIA} offset={TANZANIA.length} onOpen={setOpen} />
-        <p className="gallery-note">California, 2026. Edited.</p>
+            <h3 className="sub-h">California</h3>
+            <Gallery shots={CALIFORNIA} offset={TANZANIA.length} onOpen={setOpen} />
+            <p className="gallery-note">California, 2026. Edited.</p>
+          </>
+        ) : (
+          <>
+            <Suspense fallback={<div className="sphere-stage" />}>
+              <PhotoSphere shots={ALL} onOpen={setOpen} onFail={() => setGrid(true)} />
+            </Suspense>
+            <p className="gallery-note">Tanzania, July 2025. California, 2026, edited.</p>
+          </>
+        )}
       </div>
 
       {open !== null && (
