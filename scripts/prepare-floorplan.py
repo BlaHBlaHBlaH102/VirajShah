@@ -1,9 +1,9 @@
-"""Builds public/data/floorplan.json from the GSRC n100 benchmark
+"""Builds public/data/floorplan.json from a GSRC benchmark (n200 by default)
 (blocks, nets, and the legal reference placement). Run once; output is committed.
-usage: python -I scripts/prepare-floorplan.py <GSRC dir> <out json>"""
+usage: python -I scripts/prepare-floorplan.py <GSRC dir> <out json> [name]"""
 import json, re, sys
 src, out = sys.argv[1], sys.argv[2]
-name = 'n100'
+name = sys.argv[3] if len(sys.argv) > 3 else 'n200'
 blocks = {}
 for l in open(f'{src}/{name}.blocks.txt'):
     m = re.match(r'(sb\d+)\s+hardrectilinear\s+4\s+\(0, 0\) \(0, (\d+)\) \((\d+), \d+\) \(\d+, 0\)', l)
@@ -28,7 +28,7 @@ W = max(pl[n][0] + blocks[n][0] for n in names)
 H = max(pl[n][1] + blocks[n][1] for n in names)
 area = sum(w * h for w, h in blocks.values())
 data = {
-    'name': 'GSRC n100', 'W': W, 'H': H, 'utilization': round(area / (W * H), 4),
+    'name': f'GSRC {name}', 'W': W, 'H': H, 'utilization': round(area / (W * H), 4),
     'blocks': [{'w': blocks[n][0], 'h': blocks[n][1], 'x': pl[n][0], 'y': pl[n][1]} for n in names],
     'nets': nets,
 }

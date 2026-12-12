@@ -129,7 +129,7 @@ button{font:inherit;color:inherit}
 .scene-vignette{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 78%,transparent) 28%,transparent 54%);pointer-events:none}
 .scene-hero{position:absolute;left:var(--pad);right:var(--pad);top:72px;bottom:clamp(60px,12vh,130px);display:flex;flex-direction:column;justify-content:flex-end;will-change:transform,opacity}
 .scene-hero .kicker{margin:96px 0 auto;max-width:46ch}
-.scene-portrait{position:absolute;right:clamp(0px,calc((100vw - 1500px)*.46),900px);top:92px;width:clamp(190px,min(30vw,calc((100svh - 190px)*.8)),920px);aspect-ratio:4/5;box-shadow:14px 14px 0 var(--accent);background:var(--wash)}
+.scene-portrait{position:absolute;right:clamp(0px,calc((100vw - 1500px)*.3),560px);top:92px;width:clamp(190px,min(28vw,calc((100svh - 260px)*.8)),780px);aspect-ratio:4/5;box-shadow:14px 14px 0 var(--accent);background:var(--wash)}
 .scene-portrait img{width:100%;height:100%;object-fit:cover}
 .scene-name{margin:0;font-family:var(--cn);font-weight:950;text-transform:uppercase;font-size:clamp(88px,min(24vw,29vh),400px);line-height:.78;letter-spacing:-.02em;color:var(--fg);display:flex;flex-direction:column}
 .scene-name span:last-child{color:transparent;-webkit-text-stroke:2px var(--fg);margin-left:.04em}
@@ -139,7 +139,7 @@ button{font:inherit;color:inherit}
 .scene-cue i{width:1px;height:46px;background:linear-gradient(var(--fg),transparent);animation:cue 2s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .scene-caps{position:absolute;inset:0;pointer-events:none}
-.cap{position:absolute;left:var(--pad);top:max(84px,calc(50% - 262px));width:min(480px,38vw);text-shadow:0 0 22px var(--bg),0 0 8px var(--bg);opacity:0;visibility:hidden;will-change:transform,opacity}
+.cap{position:absolute;left:var(--pad);top:max(84px,calc(50% - 262px));width:min(560px,38vw);text-shadow:0 0 22px var(--bg),0 0 8px var(--bg);opacity:0;visibility:hidden;will-change:transform,opacity}
 .cap-n{display:block;font-family:var(--ex);font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--hl)}
 .cap h2{font-family:var(--cn);font-weight:950;text-transform:uppercase;font-size:clamp(46px,6.4vw,100px);line-height:.88;letter-spacing:-.01em;margin:14px 0 20px}
 .cap h2 em{font-family:var(--disp);text-transform:none;font-weight:400;color:var(--accent);letter-spacing:-.02em}
@@ -575,3 +575,8 @@ button{font:inherit;color:inherit}
   .rs-badge{margin-left:0}
 }
 #research .pc-toggle{margin-bottom:34px}
+
+/* narrow screens: the chip sits above the text, so fade from the bottom instead of the left */
+@media (max-width:899px){
+  .scene-vignette{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 88%,transparent) 9%,transparent 22%),linear-gradient(0deg,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 76%,transparent) 36%,transparent 62%)}
+}

@@ -42,8 +42,8 @@ export default function App() {
             <a href="#/home">Home ↑</a>
           </div>
           <p className="foot-fine">
-            Set in Helvetica Neue LT Pro and Minion Pro. The opening animation places the 100 real blocks of the GSRC
-            n100 floorplanning benchmark.
+            Set in Helvetica Neue LT Pro and Minion Pro. The opening animation places the 200 real blocks of the GSRC
+            n200 floorplanning benchmark.
           </p>
         </div>
       </footer>

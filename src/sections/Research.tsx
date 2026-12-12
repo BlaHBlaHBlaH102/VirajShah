@@ -165,7 +165,7 @@ function Paper() {
           <p>
             I wrote code for the learned estimators (including the MLP estimator addition), built the scripts that
             average and compare Q, π and Q+π across seeds and budgets, and produced the analysis and figures.
-            The scroll animation on the home tab uses the same GSRC n100 benchmark our experiments run on.
+            The scroll animation on the home tab uses the same GSRC n200 benchmark our experiments run on.
           </p>
         </Reveal>
     </>

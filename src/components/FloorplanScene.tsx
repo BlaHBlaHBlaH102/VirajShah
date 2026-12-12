@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "../hooks";
+import { createDie } from "./dieBlocks";
 
 type Block = { w: number; h: number; x: number; y: number };
 type Floorplan = {
@@ -10,9 +11,6 @@ type Floorplan = {
   blocks: Block[];
   nets: number[][];
 };
-
-const PALETTE = ["#FF4D2E", "#FFB300", "#2F6BFF", "#16C79A", "#A855F7", "#FF5FA2", "#00B8D9", "#F2EDE1"];
-const CHARCOAL = "#34343A";
 
 function mulberry32(a: number) {
   return () => {
@@ -32,12 +30,6 @@ const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t);
 };
 
-function shade(hex: string, amt: number) {
-  const n = parseInt(hex.slice(1), 16);
-  const f = (c: number) => Math.round(clamp(c + (amt >= 0 ? (255 - c) * amt : c * amt), 0, 255));
-  return `rgb(${f((n >> 16) & 255)},${f((n >> 8) & 255)},${f(n & 255)})`;
-}
-
 type Piece = {
   w: number;
   h: number;
@@ -49,18 +41,16 @@ type Piece = {
   depth: number;
   phase: number;
   delay: number;
-  ci: number;
-  label: string;
+  id: number;
   cx: number;
   cy: number;
   t: number;
-  base: string;
-  hi: string;
 };
 
 export default function FloorplanScene() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const blocksRef = useRef<HTMLCanvasElement>(null);
   const [fp, setFp] = useState<Floorplan | null>(null);
 
   useEffect(() => {
@@ -98,13 +88,10 @@ export default function FloorplanScene() {
       depth: lerp(0.55, 1.55, rnd()),
       phase: rnd() * Math.PI * 2,
       delay: 0.1 + 0.46 * (rank[i] / (n - 1)) + (rnd() - 0.5) * 0.05,
-      ci: Math.floor(rnd() * PALETTE.length),
-      label: `${i}`,
+      id: (rnd(), i), // the extra draw keeps the seeded scatter the same as before
       cx: 0,
       cy: 0,
       t: 0,
-      base: "",
-      hi: "",
     }));
     const drawOrder = pieces.slice().sort((a, b) => a.depth - b.depth);
     const DUR = 0.2;
@@ -114,11 +101,6 @@ export default function FloorplanScene() {
     let light = false;
     const applyTheme = () => {
       light = document.documentElement.dataset.theme === "light";
-      for (const p of pieces) {
-        const base = light && p.ci === 7 ? CHARCOAL : PALETTE[p.ci];
-        p.base = shade(base, -0.04);
-        p.hi = shade(base, 0.2);
-      }
     };
     applyTheme();
     const mo = new MutationObserver(() => {
@@ -147,7 +129,7 @@ export default function FloorplanScene() {
       } else {
         const capEl = wrap.querySelector<HTMLElement>(".cap");
         const capH = capEl ? capEl.offsetHeight : 220;
-        const top = Math.max(138, vh * 0.1);
+        const top = Math.max(154, vh * 0.1);
         const bottom = vh - capH - 70;
         unit = Math.max(0.3, Math.min((vw * 0.9) / fp.W, (bottom - top) / fp.H));
         ox = (vw - fp.W * unit) / 2;
@@ -185,6 +167,8 @@ export default function FloorplanScene() {
 
     pieces.forEach((p) => place(p, 0, 0));
 
+    const die = createDie(blocksRef.current!, () => (dirty = true), reduced);
+
     let raf = 0;
     let frame = 0;
     let placed = 0;
@@ -213,9 +197,10 @@ export default function FloorplanScene() {
         }
       }
       // Nothing is moving: skip the frame entirely.
-      if (!moved && !drifting && !dirty) return;
+      const busy = die.active();
+      if (!moved && !drifting && !dirty && !busy) return;
       // Pure drift (hero state) only needs ~30fps.
-      if (!moved && !dirty && drifting && frame++ & 1) return;
+      if (!moved && !dirty && !busy && drifting && frame++ & 1) return;
       dirty = false;
 
       placed = 0;
@@ -229,68 +214,36 @@ export default function FloorplanScene() {
       ctx.clearRect(0, 0, vw, vh);
       const fgRgb = light ? "14,14,16" : "242,237,225";
 
-      // dashed die outline, fading in as the floorplan forms
+      // die outline and bond pads, fading in as the floorplan forms
       const ca = smooth(0.35, 0.8, p);
       if (ca > 0.01) {
-        const pad = 14;
+        const pad = 16;
+        die.substrate(ctx, ox - pad, oy - pad, fp.W * unit + pad * 2, fp.H * unit + pad * 2, ca);
         ctx.save();
         ctx.globalAlpha = ca * 0.9;
-        ctx.strokeStyle = `rgba(${fgRgb},0.5)`;
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 5]);
-        ctx.strokeRect(ox - pad, oy - pad, fp.W * unit + pad * 2, fp.H * unit + pad * 2);
-        ctx.setLineDash([]);
         ctx.fillStyle = `rgba(${fgRgb},0.7)`;
         ctx.font = '500 11px "HNLT Ex", sans-serif';
         ctx.fillText(`${fp.name.toUpperCase()}  ·  ${fp.W} × ${fp.H}`, ox - pad, oy - pad - 10);
         ctx.restore();
       }
 
-      const showLabels = placed === n && unit > 0.9;
-      ctx.lineWidth = 1;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.font = '500 10px "HNLT Cn", sans-serif';
+      die.begin(pieces, unit, vw, vh, dpr, p, light);
       for (const pc of drawOrder) {
         const e = easeOut(pc.t);
         const z = (1 - pc.t) * (1 - pc.t);
-        const s = lerp(pc.depth, 1, e) * (1 + 0.28 * z);
-        const w = pc.w * unit * s;
-        const h = pc.h * unit * s;
+        const scale = lerp(pc.depth, 1, e) * (1 + 0.28 * z);
         const rot = pc.rot0 * (1 - e) * (1 - e) + Math.sin(pc.t * Math.PI * 3) * 0.05 * (1 - pc.t);
-        ctx.save();
-        ctx.translate(pc.cx, pc.cy);
-        ctx.rotate(rot);
-
-        const sh = 3 + z * 26;
-        ctx.fillStyle = light ? `rgba(60,40,10,${0.14 + 0.24 * z})` : `rgba(0,0,0,${0.2 + 0.3 * z})`;
-        ctx.fillRect(-w / 2 + sh * 0.6, -h / 2 + sh, w, h);
-
-        ctx.fillStyle = pc.base;
-        ctx.fillRect(-w / 2, -h / 2, w, h);
-        // cheap top highlight instead of a per-block gradient
-        ctx.fillStyle = pc.hi;
-        ctx.fillRect(-w / 2, -h / 2, w, Math.max(2, h * 0.14));
-        ctx.strokeStyle = light ? "rgba(14,14,16,0.45)" : "rgba(10,10,11,0.55)";
-        ctx.strokeRect(-w / 2, -h / 2, w, h);
-
-        const flash = clamp(1 - Math.abs(pc.t - 0.94) / 0.06);
-        if (flash > 0.01 && pc.t > 0) {
-          ctx.fillStyle = `rgba(255,255,255,${flash * 0.55})`;
-          ctx.fillRect(-w / 2, -h / 2, w, h);
-        }
-        if (showLabels && w > 34 && h > 20) {
-          ctx.fillStyle = light && pc.ci === 7 ? "rgba(242,237,225,0.8)" : "rgba(10,10,11,0.6)";
-          ctx.fillText(pc.label, 0, 0);
-        }
-        ctx.restore();
+        const shade = light ? 0.14 + 0.24 * z : 0.2 + 0.3 * z;
+        const flash = pc.t > 0 ? clamp(1 - Math.abs(pc.t - 0.94) / 0.06) * 0.55 : 0;
+        die.add(pc.id, pc.cx, pc.cy, rot, scale, 3 + z * 26, shade, flash);
       }
-
+      die.flush();
     };
     raf = requestAnimationFrame(draw);
 
     return () => {
       cancelAnimationFrame(raf);
+      die.destroy();
       ro.disconnect();
       mo.disconnect();
       window.removeEventListener("scroll", readScroll);
@@ -306,6 +259,7 @@ export default function FloorplanScene() {
     <section ref={wrapRef} className="scene" id="top" aria-label="Introduction: Viraj Shah, and a floorplan assembling as you scroll">
       <div className="scene-stick">
         <canvas ref={canvasRef} className="scene-canvas" aria-hidden="true" />
+        <canvas ref={blocksRef} className="scene-canvas" aria-hidden="true" />
         <div className="scene-vignette" aria-hidden="true" />
 
         <div className="scene-hero" data-hero>
@@ -344,9 +298,9 @@ export default function FloorplanScene() {
           <div className="cap" data-from="0.66" data-to="0.88">
             <span className="cap-n">03 · Placed</span>
             <h2>
-              100 blocks, <br /> <em>no overlaps</em>
+              200 blocks, <br /> <em>no overlaps</em>
             </h2>
-            <p>These are the real blocks from GSRC n100, one of the benchmarks in my floorplanning research.</p>
+            <p>These are the real blocks from GSRC n200, one of the benchmarks in my floorplanning research.</p>
           </div>
           <div className="cap cap-last" data-from="0.9" data-to="1.01">
             <span className="cap-n">Now the work</span>
