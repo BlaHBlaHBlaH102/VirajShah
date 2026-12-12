@@ -129,7 +129,7 @@ button{font:inherit;color:inherit}
 .scene-vignette{position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 92%,transparent),color-mix(in srgb,var(--bg) 78%,transparent) 28%,transparent 54%);pointer-events:none}
 .scene-hero{position:absolute;left:var(--pad);right:var(--pad);top:72px;bottom:clamp(60px,12vh,130px);display:flex;flex-direction:column;justify-content:flex-end;will-change:transform,opacity}
 .scene-hero .kicker{margin:96px 0 auto;max-width:46ch}
-.scene-portrait{position:absolute;right:0;top:92px;width:clamp(190px,26vw,420px);aspect-ratio:4/5;box-shadow:14px 14px 0 var(--accent);background:var(--wash)}
+.scene-portrait{position:absolute;right:clamp(0px,calc((100vw - 1500px)*.46),900px);top:92px;width:clamp(190px,min(30vw,calc((100svh - 190px)*.8)),920px);aspect-ratio:4/5;box-shadow:14px 14px 0 var(--accent);background:var(--wash)}
 .scene-portrait img{width:100%;height:100%;object-fit:cover}
 .scene-name{margin:0;font-family:var(--cn);font-weight:950;text-transform:uppercase;font-size:clamp(88px,min(24vw,29vh),400px);line-height:.78;letter-spacing:-.02em;color:var(--fg);display:flex;flex-direction:column}
 .scene-name span:last-child{color:transparent;-webkit-text-stroke:2px var(--fg);margin-left:.04em}
@@ -548,3 +548,30 @@ button{font:inherit;color:inherit}
 .sphere-stage canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;user-select:none}
 .sphere-stage canvas:active{cursor:grabbing !important}
 .sphere-note{text-align:center}
+
+/* ───────── Research overview ───────── */
+.rs-title{font-family:var(--disp);font-weight:400;font-size:clamp(48px,8vw,128px);line-height:.94;letter-spacing:-.03em;margin:8px 0 0}
+.rs-title em{color:var(--accent)}
+.rs-lede{font-family:var(--serif);font-size:clamp(18px,1.6vw,22px);line-height:1.55;color:var(--dim);max-width:62ch;margin:26px 0 0}
+.rs-list{display:grid;gap:clamp(28px,3.6vw,52px);margin-top:clamp(44px,6vw,84px)}
+.rs-card{border-top:2px solid var(--fg);padding-top:20px}
+.rs-card header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px}
+.rs-n{font-family:var(--ex);font-size:11px;letter-spacing:.2em;color:var(--accent)}
+.rs-card h3{font-family:var(--disp);font-weight:400;font-size:clamp(30px,3.6vw,52px);line-height:1;letter-spacing:-.015em;margin:0}
+.rs-badge{margin-left:auto;font-family:var(--ex);font-weight:500;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:7px 12px;border-radius:99px;border:1px solid var(--rule2);color:var(--dim);white-space:nowrap}
+.rs-measured .rs-badge{border-color:var(--mint);color:var(--mint)}
+.rs-benchmarked .rs-badge{border-color:var(--blue);color:var(--blue)}
+.rs-modelled .rs-badge{border-color:var(--accent);color:var(--accent)}
+.rs-q{font-family:var(--serif);font-style:italic;font-size:clamp(20px,2vw,28px);line-height:1.35;margin:18px 0 26px;max-width:46ch}
+.rs-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(24px,3vw,48px);margin:0}
+.rs-card dl div{border-top:1px solid var(--rule2);padding-top:12px}
+.rs-card dt{font-family:var(--ex);font-weight:500;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.rs-card dd{margin:0;font-family:var(--serif);font-size:17.5px;line-height:1.5;color:var(--dim)}
+.rs-card footer{margin-top:22px}
+.rs-card footer a,.rs-card footer button{font-family:var(--ex);font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);text-decoration:none;background:none;border:0;border-bottom:2px solid var(--accent);padding:0 0 4px;cursor:pointer}
+.rs-card footer a:hover,.rs-card footer button:hover{color:var(--accent)}
+@media (max-width:760px){
+  .rs-card dl{grid-template-columns:1fr}
+  .rs-badge{margin-left:0}
+}
+#research .pc-toggle{margin-bottom:34px}
