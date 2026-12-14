@@ -46,7 +46,7 @@ export default function PhaseCore() {
               <li><b>Specialized chiplets</b>AI, memory and networking each on the process node that suits them.</li>
               <li><b>Dedicated thermal layers</b>Between every tier, freed from silicon so they can be copper or SiC.</li>
               <li><b>Phase-change microchannels</b>Chip heat turns part of the de-ionized water to vapor, which condenses and returns.</li>
-              <li><b>What feedback changed</b>Shafin Amin of MIT Lincoln Laboratory pointed out that these chips don’t run hot enough to boil all the water, so we restructured the loop around partial boiling.</li>
+              <li><b>A change from feedback</b>Shafin Amin of MIT Lincoln Laboratory pointed out that these chips don’t run hot enough to boil all the water, so we restructured the loop around partial boiling.</li>
               <li><b>Two deliverables</b>A unit-economics model for a 100 MW facility, and a physical 3D-IC prototype of cardboard tiers, etched microchannels and colored cooling lines.</li>
             </ul>
             <img className="build-img" src={`${import.meta.env.BASE_URL}img/phasecore-proto.jpg`} alt="The PhaseCore prototype: stacked cardboard chip tiers with a thermal layer showing red and blue cooling channels" loading="lazy" />

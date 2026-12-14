@@ -90,7 +90,10 @@ export default function Hass() {
             <p className="stack-line">Next submissions: JSHS · NCSEF · NCSAS · iFORE</p>
           </Reveal>
           <Reveal delay={150} className="hass-photo">
-            <img src={`${base}img/hass-board.jpg`} alt="The HASS prototype: an Arty A7 FPGA board wired to an SRAM adapter and two Ethernet PHY modules" />
+            <div className="hass-shot">
+              <img src={`${base}img/hass-board.jpg`} alt="The HASS prototype: an Arty A7 FPGA board wired to an SRAM adapter and two Ethernet PHY modules" />
+              <img className="hass-logo" src={`${base}img/hass-logo.png`} alt="HASS logo" />
+            </div>
           </Reveal>
         </div>
 

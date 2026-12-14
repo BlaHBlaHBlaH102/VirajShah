@@ -286,7 +286,7 @@ export default function FloorplanScene() {
             <h2>
               Robots, an FPGA <br /> <em>and a nonprofit</em>
             </h2>
-            <p>Plus a research paper, a piano and a lathe. I know it’s an odd mix.</p>
+            <p>I also have a research paper, a piano and a lathe (it’s an odd mix, I know).</p>
           </div>
           <div className="cap" data-from="0.38" data-to="0.64">
             <span className="cap-n">02 · Placement</span>

@@ -1,5 +1,8 @@
 import { Reveal, Stat } from "../components/Reveal";
 
+const base = import.meta.env.BASE_URL;
+const cwc = `${base}img/cwc/`;
+
 const DECKS = [
   "What is Click With Confidence?",
   "Tech support scams",
@@ -11,6 +14,59 @@ const DECKS = [
   "Lottery & sweepstakes scams",
   "AI deepfakes",
   "QR code tampering",
+];
+
+type Logo = [file: string, name: string];
+const RECOGNITION: Logo[] = [
+  ["spark-jr.png", "BBB Spark Jr Awards, 2026 winner"],
+  ["ncidea.svg", "Seen on NC IDEA"],
+  ["wral.svg", "Seen on WRAL"],
+];
+const PARTNERS: Logo[] = [
+  ["bbb.svg", "Better Business Bureau"],
+  ["overture-cary.svg", "Overture Cary"],
+  ["acclaim-cary-pointe.svg", "Acclaim Cary Active Living"],
+  ["raleigh.svg", "City of Raleigh"],
+  ["wake-county.svg", "Wake County"],
+  ["rlc.webp", "RLC Resort Lifestyle Communities, Brier Pointe"],
+  ["dhs.svg", "U.S. Department of Homeland Security"],
+  ["doj.svg", "U.S. Department of Justice"],
+  ["elder-fraud-hotline.png", "National Elder Fraud Hotline"],
+];
+
+/** Places each logo evenly around a circle; radius is a percentage of the square. */
+function Ring({ logos, radius, start, kind }: { logos: Logo[]; radius: number; start: number; kind: string }) {
+  return (
+    <>
+      {logos.map(([file, name], i) => {
+        const a = ((start + (i * 360) / logos.length) * Math.PI) / 180;
+        return (
+          <li key={file} className={`orbit-${kind}`} style={{ left: `${50 + radius * Math.sin(a)}%`, top: `${50 - radius * Math.cos(a)}%` }} title={name}>
+            <img src={`${cwc}logos/${file}`} alt={name} loading="lazy" />
+          </li>
+        );
+      })}
+    </>
+  );
+}
+
+const PHOTOS: [string, string][] = [
+  ["talk", "Presenting “How to Shop Safely Online”"],
+  ["teaching", "At a senior living community"],
+  ["helping", "Working through it one person at a time"],
+  ["team", "Our team after a talk on lottery and sweepstakes scams"],
+];
+
+const GOALS: [string, string][] = [
+  ["Educate", "Teach thousands of people to spot scam calls, stay safe online and protect their data from hackers."],
+  ["Prevent", "Stop scams before they happen by talking through digital security basics and smart habits online."],
+  ["Support", "Help victims with advocacy, immediate help and peer support."],
+];
+
+const SHOTS: [string, string][] = [
+  ["extension-manual", "Press one button to check the email you have open"],
+  ["extension-result", "You get a risk score and a plain-language warning"],
+  ["extension-automatic", "Or let it watch your inbox in the background"],
 ];
 
 const LEAD = [
@@ -27,19 +83,26 @@ export default function Community() {
       <div className="wrap">
         <div className="cwc">
           <Reveal className="cwc-copy">
-            <p className="kicker">Why I build for people</p>
+            <p className="kicker">Founder</p>
             <h2 className="display-serif">
               Click With <em>Confidence</em>
             </h2>
             <p className="lede">
-              Most scam advice assumes you’re comfortable with technology. I started Click With Confidence for people who aren’t. We run workshops and a website, built a Chrome extension that scores an email from 0 to 100 for fraud, and now have a team of 35 students. So far we’ve given 50+ presentations and reached 2,500+ seniors. HASS is our hardware project, built under the name Click With Confidence SafeShield.
+              My grandfather was so excited to show off NAM Accounting, the business he had just started. Then a
+              scammer posing as an Intuit QuickBooks representative sent him a phishing email. He clicked the link
+              and watched his bank account drain. The next morning, he had to file for bankruptcy.
+            </p>
+            <p className="lede">
+              I didn’t want that to happen to anyone else. I started with him, he recommended me to his friends, and
+              since 2022 I’ve been giving talks at senior centers across the Triangle. In 2025 it grew into a student
+              organization, where middle and high school students work as digital mentors.
             </p>
             <a className="btn-dark" href="https://clickwithconfidence.org" target="_blank" rel="noopener noreferrer">
               clickwithconfidence.org <span aria-hidden="true">↗</span>
             </a>
           </Reveal>
           <Reveal delay={120} className="cwc-seal">
-            <img src={`${import.meta.env.BASE_URL}img/spark-jr.png`} alt="BBB Spark Jr Awards 2026 winner" loading="lazy" />
+            <img src={`${base}img/spark-jr.png`} alt="BBB Spark Jr Awards 2026 winner" loading="lazy" />
             <span>Better Business Bureau Spark Jr, 2026: social impact &amp; entrepreneurship</span>
           </Reveal>
         </div>
@@ -48,15 +111,71 @@ export default function Community() {
           <Stat value={2500} suffix="+" label="Seniors reached" />
           <Stat value={50} suffix="+" label="Community presentations" />
           <Stat value={2000} suffix="+" label="Volunteer hours" />
-          <Stat value={35} suffix="+" label="Student members led" />
+          <Stat value={35} suffix="+" label="Student members, 13 of them leaders" />
         </div>
 
         <Reveal>
-          <h3 className="sub-h">The workshop library</h3>
+          <h3 className="sub-h">In the room</h3>
+          <div className="cwc-photos">
+            {PHOTOS.map(([f, cap]) => (
+              <figure key={f}>
+                <img src={`${cwc}${f}.jpg`} alt={cap} loading="lazy" />
+                <figcaption>{cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <h3 className="sub-h">What we’re trying to do</h3>
+          <dl className="lead cwc-goals">
+            {GOALS.map(([t, d]) => (
+              <div key={t}>
+                <dt>{t}</dt>
+                <dd>{d}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+
+        <Reveal>
+          <h3 className="sub-h">What we’ve built</h3>
           <p className="lede">
-            Ten slide decks I built for Click With Confidence workshops, one per scam, plus an introduction to the
-            organization.
+            Our free Chrome extension checks emails in Gmail or Outlook and scores how risky each one looks, so you
+            know before you click. On the website, Scam Stopper is a daily game: you get a new scam message and try to
+            find every red flag in it. HASS is our hardware project, built under the name Click With Confidence
+            SafeShield.
           </p>
+          <div className="cwc-shots">
+            {SHOTS.map(([f, cap]) => (
+              <figure key={f}>
+                <img src={`${cwc}${f}.png`} alt={cap} loading="lazy" />
+                <figcaption>{cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="cwc-links">
+            <a href="https://chromewebstore.google.com/detail/click-with-confidence/oclpjnggcfcebbkmnifhocnaallljhpa" target="_blank" rel="noopener noreferrer">Get the extension ↗</a>
+            <a href="https://clickwithconfidence.org" target="_blank" rel="noopener noreferrer">Play Scam Stopper ↗</a>
+            <a href="#/hass">See HASS →</a>
+          </p>
+        </Reveal>
+
+        <Reveal>
+          <h3 className="sub-h">Recognition and collaborators</h3>
+          <ul className="orbit">
+            <li className="orbit-core">
+              <img src={`${cwc}logo-shield.svg`} alt="Click With Confidence" />
+            </li>
+            <Ring logos={RECOGNITION} radius={20} start={0} kind="award" />
+            <Ring logos={PARTNERS} radius={42} start={0} kind="partner" />
+          </ul>
+          <p className="orbit-key">Inner ring: awards and coverage. Outer ring: collaborators.</p>
+        </Reveal>
+
+        <Reveal>
+          <h3 className="sub-h">The workshop library</h3>
+          <p className="lede">I made ten slide decks for our workshops: one for each kind of scam, plus an introduction to who we are.</p>
           <ul className="decks">
             {DECKS.map((d) => (
               <li key={d}>{d}</li>

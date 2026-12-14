@@ -122,11 +122,9 @@ export default function PhaseModel({ scale, setScale }: { scale: number; setScal
     <div className="wrap pc-model">
       <Reveal>
         <h3 className="sub-h">The numbers</h3>
-        <p className="pc-claim">A proposed architecture with a physical proof-of-concept. Not a demonstrated thermal solution.</p>
+        <p className="pc-claim">We haven’t shown that this cools a chip. It’s a proposed design with a physical mock-up.</p>
         <p className="lede">
-          Our prototype is cardboard: it shows where the layers and cooling lines go, and says nothing about temperature.
-          To see what the idea might do, here is a first-pass model, added after the program. Every input is an
-          assumption, and nothing below was measured.
+          Our prototype is cardboard, so it can show where the layers and cooling lines go but nothing about temperature. After the program, a first-pass model was added to see what the idea might do. Every input is an assumption, and none of the numbers below were measured.
         </p>
       </Reveal>
 
@@ -153,7 +151,7 @@ export default function PhaseModel({ scale, setScale }: { scale: number; setScal
       <Reveal>
         <div className="pc-findings">
           <div>
-            <h4>Vapor is the hard part</h4>
+            <h4>Moving the vapor</h4>
             <p>
               Water boiling at 60 °C makes steam about {(Math.round(sat.rl / sat.rv / 500) * 500).toLocaleString("en-US")}×
               thinner than the liquid. In 100 × 300 µm channels the pressure drop would be {narrow.fraction.toFixed(1)}×
@@ -161,14 +159,14 @@ export default function PhaseModel({ scale, setScale }: { scale: number; setScal
             </p>
           </div>
           <div>
-            <h4>Stack order matters</h4>
+            <h4>Where the AI die sits</h4>
             <p>
               With the AI die on top, only one thermal layer touches it, so that layer takes {LAYER_W[0]} of the stack’s
               320 W. The other two take {LAYER_W[1]} W and {LAYER_W[2]} W.
             </p>
           </div>
           <div>
-            <h4>The team design doesn’t win</h4>
+            <h4>Cold plates still run cooler</h4>
             <p>
               At design power both cold plates run cooler. Its curve is flatter: it passes the dry cold plate just above
               1.1×, already near 93 °C, and the tower-fed one only near 1.7×, past 100 °C.

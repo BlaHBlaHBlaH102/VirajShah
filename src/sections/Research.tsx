@@ -190,10 +190,10 @@ const STUDIES: Study[] = [
     level: "measured",
     question: "Can a small FPGA between the computer and the router stop a scam lookup before it resolves, with nothing to install?",
     rows: [
-      ["How I tested it", "Four hardware engines (signature, entropy, DNS parser, rate limit) on an Arty A7, run against the same traffic, lists and scripts as a stock OPNsense 26.7 firewall. Counters inside the FPGA were read over JTAG and checked against what my laptop predicted."],
-      ["What came back", "All 3,121 blocklisted hostnames were kept from a real address, and 5 of the Tranco top 100,000 names (0.005%) were redirected. Bulk TCP ran at 94.1 Mbit/s against a 94.9 link ceiling. 23 of 24 DGA families were flagged on the board."],
-      ["Where it’s weak", "The firewall I compared against was stock, not hardened with resolver rate limiting. The 97.9% DGA figure is from simulation, not the board. A parser bug passed every simulated test and failed on real traffic, which is why the board numbers matter more."],
-      ["Open question", "Does the lead over a firewall survive when that firewall is hardened?"],
+      ["Testing", "Four hardware engines (signature, entropy, DNS parser, rate limit) on an Arty A7, run against the same traffic, lists and scripts as a stock OPNsense 26.7 firewall. Counters inside the FPGA were read over JTAG and checked against what my laptop predicted."],
+      ["Results", "All 3,121 blocklisted hostnames were kept from a real address, and 5 of the Tranco top 100,000 names (0.005%) were redirected. Bulk TCP ran at 94.1 Mbit/s against a 94.9 link ceiling. 23 of 24 DGA families were flagged on the board."],
+      ["Limitations", "The firewall I compared against was stock, not hardened with resolver rate limiting. The 97.9% DGA figure is from simulation, not the board. I trust the board numbers more, since a parser bug once passed every simulated test and then failed on real traffic."],
+      ["Next question", "Does the lead over a firewall survive when that firewall is hardened?"],
     ],
     links: [["Open HASS", "#/hass"]],
   },
@@ -204,11 +204,11 @@ const STUDIES: Study[] = [
     level: "benchmarked",
     question: "Where should learning go inside the floorplanners we already have: in the decision about what to try next, or in the estimate of how good a candidate is?",
     rows: [
-      ["How I tested it", "Three classical floorplanners, each in four configurations (baseline, Q, π, Q+π), over 8 benchmarks, 3 seeds and a sweep of evaluation budgets. The representation, decoder and objective stayed fixed so any change came from the learned part."],
-      ["What came back", "The best single run cut area 36.2% (16.6% HPWL). Learning helped most at small budgets: the baseline needed 1.87× the budget to match Q+π at the low end, and 0.46× at the high end, where the lead disappears."],
-      ["Where it’s weak", "GAPE traded 3.6–15.8% better HPWL for 13.7–41.9% worse area on the industrial circuits, so the gain depends on the algorithm, the metric and the budget. Three algorithms is a small sample of the field."],
-      ["Who did what", "With Dr. Paul Franzon and Dr. Fin Amin. I wrote the learned estimators, built the scripts that compare configurations across seeds and budgets, and produced the analysis and figures."],
-      ["Open question", "Why does π reshape flexible modules so well on area but not always on wirelength?"],
+      ["Testing", "Three classical floorplanners, each in four configurations (baseline, Q, π, Q+π), over 8 benchmarks, 3 seeds and a sweep of evaluation budgets. The representation, decoder and objective stayed fixed so any change came from the learned part."],
+      ["Results", "The best single run cut area 36.2% (16.6% HPWL). Learning helped most at small budgets: the baseline needed 1.87× the budget to match Q+π at the low end, and 0.46× at the high end, where the lead disappears."],
+      ["Limitations", "GAPE traded 3.6–15.8% better HPWL for 13.7–41.9% worse area on the industrial circuits, so the gain depends on the algorithm, the metric and the budget. Three algorithms is a small sample of the field."],
+      ["My role", "With Dr. Paul Franzon and Dr. Fin Amin. I wrote the learned estimators, built the scripts that compare configurations across seeds and budgets, and produced the analysis and figures."],
+      ["Next question", "Why does π reshape flexible modules so well on area but not always on wirelength?"],
     ],
     links: [["Read the study", "paper"]],
   },
@@ -219,11 +219,11 @@ const STUDIES: Study[] = [
     level: "modelled",
     question: "Could the cooling live inside a 3D chip stack, in a sealed water loop that takes in and gives off no water?",
     rows: [
-      ["How I tested it", "The team (four of us) proposed the architecture, built a 100 MW unit-economics model and made a cardboard prototype. After the program, a first-order thermal model was added: laminar channel flow, nucleate boiling, two-phase pressure drop and a conduction solve across each die, compared with a cold plate."],
-      ["What came back", "At design power the hottest die lands near 91 °C, about 2 °C hotter than a dry cold plate. Moving the AI die down a tier brings it to 76 °C, and an assumed 2× from a rougher channel wall to 71 °C."],
-      ["Where it’s weak", "Every input is an assumption. Critical heat flux, flow instability, manifolds and the condenser are not modelled, and the 2× wall effect is a guess. The page says so in each place it applies."],
-      ["Who did what", "The architecture, economics and prototype came from the team of four (Luke Liu, Beckett Lim, Violet Sullivan and me). The thermal model is a later addition and was not part of what the team submitted."],
-      ["Open question", "Does a heated, channeled copper block with two temperature sensors land near the model’s prediction for liquid-water cooling?"],
+      ["Testing", "The team (four of us) proposed the architecture, built a 100 MW unit-economics model and made a cardboard prototype. After the program, a first-order thermal model was added: laminar channel flow, nucleate boiling, two-phase pressure drop and a conduction solve across each die, compared with a cold plate."],
+      ["Results", "At design power the hottest die lands near 91 °C, about 2 °C hotter than a dry cold plate. Moving the AI die down a tier brings it to 76 °C, and an assumed 2× from a rougher channel wall to 71 °C."],
+      ["Limitations", "Every input is an assumption, and the 2× wall effect is a guess. I haven’t modelled critical heat flux, flow instability, the manifolds or the condenser."],
+      ["My role", "The architecture, economics and prototype came from the team of four (Luke Liu, Beckett Lim, Violet Sullivan and me). The thermal model is a later addition and was not part of what the team submitted."],
+      ["Next question", "Does a heated, channeled copper block with two temperature sensors land near the model’s prediction for liquid-water cooling?"],
     ],
     links: [["Open PhaseCore", "#/phasecore"]],
   },
@@ -233,14 +233,12 @@ function Overview({ openPaper }: { openPaper: () => void }) {
   return (
     <>
       <Reveal>
-        <p className="kicker">Research · three questions</p>
+        <p className="kicker">All research</p>
         <h2 className="rs-title">
-          Three questions,
-          <br />
-          <em>tested three ways</em>
+          What I asked <br /> <em>and what I found</em>
         </h2>
         <p className="rs-lede">
-          Every project here began as a question. For each one I list how I tested it, what came back, where it’s weak, and what I would check next. The badge on each says how much to trust it: one result was measured on hardware, one was benchmarked in software, and one is a model.
+          I’ve worked on three research questions. HASS was measured on a real board, the floorplanning study was benchmarked in software, and PhaseCore is still only a model, so trust them in that order. For each one, I explain how I tested it, what I found, its limitations and what I’d check next.
         </p>
       </Reveal>
       <div className="rs-list">
@@ -279,7 +277,7 @@ function Overview({ openPaper }: { openPaper: () => void }) {
 }
 
 export default function Research() {
-  const [view, setView] = useState<"overview" | "paper">("overview");
+  const [view, setView] = useState<"overview" | "paper">("paper");
   const go = (v: "overview" | "paper") => {
     setView(v);
     window.scrollTo({ top: 0 });
@@ -288,8 +286,8 @@ export default function Research() {
     <section className="sec" id="research">
       <div className="wrap">
         <div className="pc-toggle" role="group" aria-label="Research view">
-          <button aria-pressed={view === "overview"} onClick={() => go("overview")}>Overview</button>
           <button aria-pressed={view === "paper"} onClick={() => go("paper")}>Floorplanning paper</button>
+          <button aria-pressed={view === "overview"} onClick={() => go("overview")}>All research</button>
         </div>
         {view === "overview" ? <Overview openPaper={() => go("paper")} /> : <Paper />}
       </div>

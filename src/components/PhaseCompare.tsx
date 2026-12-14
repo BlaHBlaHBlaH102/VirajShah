@@ -28,8 +28,7 @@ export default function PhaseCompare({ scale, setScale }: { scale: number; setSc
       <Reveal>
         <h3 className="sub-h">Next iteration, modelled</h3>
         <p className="lede">
-          Two changes, tried in the model after the program. Neither has been built or tested, and neither was part of
-          what the team submitted.
+          These two changes were tried in the model after the program. Neither has been built or tested, and neither was in what our team submitted.
         </p>
       </Reveal>
 
