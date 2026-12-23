@@ -8,7 +8,7 @@ const SKILLS: [string, string][] = [
 ];
 
 const CONTEXT: [string, string][] = [
-  ["Green Level High School, Class of 2028", "Cary, NC. Unweighted GPA 4.0, weighted 4.737. Rank 6 of 631. Nine AP courses taken or in progress, every exam score a 5 so far. 2026 AP Scholar with Distinction."],
+  ["Green Level High School, Class of 2028", "Cary, NC. Unweighted GPA 4.0, weighted 4.737. Rank 6 of 631. 12 AP courses taken or in progress, every exam score a 5 so far. 2026 AP Scholar with Distinction."],
   ["Tests", "SAT 1530 (750 EBRW, 790 Math) · PSAT 1520 · AP Calculus BC, Precalculus, World History, US Government, CS Principles: all 5s"],
   ["Programs", "MIT BWSI Basics of ASICs (2025, 2026) · BP AFS Global STEM Innovators at the University of Illinois Chicago (2026) · Duke Ignite · Science Olympiad (regional and state placings) · Speech & Debate · AoPS Pathway Scholar (~$9,000 merit scholarship)"],
   ["Certifications", "PCAP Python · PCEP Python · Adobe Illustrator Professional · Adobe Photoshop Professional · Microsoft Excel Associate & Expert · Taekwondo black belt"],
