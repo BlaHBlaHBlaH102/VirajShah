@@ -1,10 +1,13 @@
 # Viraj Shah: Maker Portfolio
 
-A scroll-driven portfolio of hardware, chip-design research and robotics work.
+My portfolio of hardware, chip-design research and robotics work, told as a story: one phishing email, and everything I
+built after it.
 
-**Opening scene.** The 100 real macro blocks of the GSRC `n100` floorplanning benchmark start scattered and fall into
-their legal, dense placement as you scroll. A live HUD recomputes half-perimeter wirelength (HPWL), dead space and
-blocks placed every frame from the actual netlist.
+**Opening scene.** The 200 real macro blocks of the GSRC `n200` floorplanning benchmark start scattered and fall into
+their legal, dense placement as you scroll.
+
+**The story.** The home tab continues into five chapters hung on a circuit trace that fills as you read. Each one links to
+its project page, and each project page links on to the next.
 
 **Projects.** HASS (FPGA network-security appliance, with an interactive packet simulator), the *How Should AI Assist
 Chip Design?* floorplanning study, PhaseCore (3D-IC cooling), FRC robotics, FormaldeGone and other builds, Click With

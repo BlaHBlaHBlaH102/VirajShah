@@ -250,9 +250,9 @@ export default function FloorplanScene() {
     };
   }, [fp]);
 
-  const toWork = (e: React.MouseEvent) => {
+  const toStory = (e: React.MouseEvent) => {
     e.preventDefault();
-    document.getElementById("work")?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("story")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -271,8 +271,9 @@ export default function FloorplanScene() {
             <span>Viraj</span>
             <span>Shah</span>
           </h1>
-          <p className="scene-tag">I build hardware, test it, and write down what I measure.</p>
+          <p className="scene-tag">I take things that don’t work and make them work.</p>
           <p className="scene-meta">Cary, North Carolina · Green Level High School ’28</p>
+          <a className="scene-jump" href="#story" onClick={toStory}>Read the story <span aria-hidden="true">↓</span></a>
         </div>
 
         <div className="scene-cue" data-cue aria-hidden="true">
@@ -303,9 +304,9 @@ export default function FloorplanScene() {
             <p>These are the real blocks from GSRC n200, one of the benchmarks in my floorplanning research.</p>
           </div>
           <div className="cap cap-last" data-from="0.9" data-to="1.01">
-            <span className="cap-n">Now the work</span>
-            <a className="cap-link" href="#work" onClick={toWork}>
-              See the projects <b aria-hidden="true">↓</b>
+            <span className="cap-n">04 · How I got here</span>
+            <a className="cap-link" href="#story" onClick={toStory}>
+              Read the story <b aria-hidden="true">↓</b>
             </a>
           </div>
         </div>

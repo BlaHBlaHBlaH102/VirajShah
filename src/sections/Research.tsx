@@ -83,7 +83,10 @@ function Paper() {
         <div className="two-col">
           <Reveal className="prose">
             <p className="drop">
-              I read an IEEE Spectrum article arguing that <em>AI alone isn’t ready for chip design</em>. I think that’s fair. It left me wondering <b>how AI should help</b> the floorplanners we already have.
+              As a joke, I once gave a floorplanning algorithm a “wildcard move” and let it go wherever it liked. I watched, amazed, as it outperformed the earlier versions.
+            </p>
+            <p>
+              I also read an IEEE Spectrum article arguing that <em>AI alone isn’t ready for chip design</em>. I think that’s fair. It left me wondering <b>how AI should help</b> the floorplanners we already have.
             </p>
             <p>
               We took three classical floorplanners and let learning into only two places: where the search <b>decides</b> what to try next (π), and where it <b>estimates</b> how good a candidate is before paying to evaluate it (Q). We kept the representation, decoder and objective fixed, so any difference comes from the learned part.
@@ -192,7 +195,7 @@ const STUDIES: Study[] = [
     rows: [
       ["Testing", "Four hardware engines (signature, entropy, DNS parser, rate limit) on an Arty A7, run against the same traffic, lists and scripts as a stock OPNsense 26.7 firewall. Counters inside the FPGA were read over JTAG and checked against what my laptop predicted."],
       ["Results", "All 3,121 blocklisted hostnames were kept from a real address, and 5 of the Tranco top 100,000 names (0.005%) were redirected. Bulk TCP ran at 94.1 Mbit/s against a 94.9 link ceiling. 23 of 24 DGA families were flagged on the board."],
-      ["Limitations", "The firewall I compared against was stock, not hardened with resolver rate limiting. The 97.9% DGA figure is from simulation, not the board. I trust the board numbers more, since a parser bug once passed every simulated test and then failed on real traffic."],
+      ["Limitations", "The firewall I compared against was stock, not hardened with resolver rate limiting. The 97.9% figure for the entropy engine was measured on the board, but the bot traffic was generated on my laptop. I trust board numbers over simulation, since a parser bug once passed every simulated test and then failed on real traffic."],
       ["Next question", "Does the lead over a firewall survive when that firewall is hardened?"],
     ],
     links: [["Open HASS", "#/hass"]],

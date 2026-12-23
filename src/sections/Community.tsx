@@ -19,7 +19,7 @@ const DECKS = [
 type Logo = [file: string, name: string];
 const RECOGNITION: Logo[] = [
   ["spark-jr.png", "BBB Spark Jr Awards, 2026 winner"],
-  ["ncidea.svg", "Seen on NC IDEA"],
+  ["ncidea.svg", "NC IDEA Challenge award, 2026"],
   ["wral.svg", "Seen on WRAL"],
 ];
 const PARTNERS: Logo[] = [
@@ -85,17 +85,17 @@ export default function Community() {
           <Reveal className="cwc-copy">
             <p className="kicker">Founder</p>
             <h2 className="display-serif">
-              Click With <em>Confidence</em>
+              I have 2,500 <em>grandparents</em>
             </h2>
             <p className="lede">
-              My grandfather was so excited to show off NAM Accounting, the business he had just started. Then a
-              scammer posing as an Intuit QuickBooks representative sent him a phishing email. He clicked the link
-              and watched his bank account drain. The next morning, he had to file for bankruptcy.
+              This starts with my actual grandfather. He was so excited to show off NAM Accounting, the business he had
+              just started. Then a scammer posing as an Intuit QuickBooks representative sent him a phishing email. He
+              clicked the link and watched his bank account drain. The next morning, he had to file for bankruptcy.
             </p>
             <p className="lede">
-              I didn’t want that to happen to anyone else. I started with him, he recommended me to his friends, and
-              since 2022 I’ve been giving talks at senior centers across the Triangle. In 2025 it grew into a student
-              organization, where middle and high school students work as digital mentors.
+              I didn’t want that to happen to anyone else’s grandparents. I started with him, he recommended me to his
+              friends, and since 2022 I’ve been giving talks at senior centers across the Triangle. That became{" "}
+              <b>Click With Confidence</b>, a nonprofit where middle and high school students work as digital mentors.
             </p>
             <a className="btn-dark" href="https://clickwithconfidence.org" target="_blank" rel="noopener noreferrer">
               clickwithconfidence.org <span aria-hidden="true">↗</span>
@@ -113,6 +113,39 @@ export default function Community() {
           <Stat value={2000} suffix="+" label="Volunteer hours" />
           <Stat value={35} suffix="+" label="Student members, 13 of them leaders" />
         </div>
+
+        <Reveal>
+          <h3 className="sub-h">It almost didn’t happen</h3>
+          <ol className="buglog">
+            <li>
+              <h4>The club that got denied</h4>
+              <div>
+                <p>
+                  I ran Click With Confidence alone for three years. In 2025, after a solid month of asking anyone I could
+                  to join, I had eight students and applied to become a club at my high school. The administration said
+                  no. The plan was too ambitious.
+                </p>
+                <p>
+                  I thought the story ended there. Instead, I went back to the lunch tables with pictures and thank-you
+                  notes from seniors and asked again.
+                </p>
+              </div>
+            </li>
+            <li>
+              <h4>The leaders who quit</h4>
+              <div>
+                <p>
+                  At the start of my junior year, several of my student leaders left at once. I had talks booked at
+                  center after center and no one to give them.
+                </p>
+                <p>
+                  I could have tried to do them all myself. I trained new presenters instead, and wrote a library of
+                  slides and cheat sheets so nothing depended on me. Many of the members who had left came back.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </Reveal>
 
         <Reveal>
           <h3 className="sub-h">In the room</h3>
@@ -142,9 +175,13 @@ export default function Community() {
           <h3 className="sub-h">What we’ve built</h3>
           <p className="lede">
             Our free Chrome extension checks emails in Gmail or Outlook and scores how risky each one looks, so you
-            know before you click. On the website, Scam Stopper is a daily game: you get a new scam message and try to
-            find every red flag in it. HASS is our hardware project, built under the name Click With Confidence
-            SafeShield.
+            know before you click. HASS is our hardware project, built under the name Click With Confidence SafeShield.
+          </p>
+          <p className="lede">
+            Our talks happen once, but the scams keep coming after we leave. I was playing Krillion, a daily game, when I
+            realized I kept coming back to it every day. So I made Scam Stopper: one new scam message a day, and you hunt
+            for the red flags a bit like Minesweeper. It raised traffic to our site by 22%, and it’s how I look after
+            my grandparents on the days I can’t be in the room.
           </p>
           <div className="cwc-shots">
             {SHOTS.map(([f, cap]) => (

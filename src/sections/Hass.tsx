@@ -1,6 +1,7 @@
 import { useState } from "react";
 import PacketPipeline from "../components/PacketPipeline";
 import { FigureTabs, Fig } from "../components/Plate";
+import { NextBoard } from "../components/StoryArt";
 import { Reveal, Stat } from "../components/Reveal";
 import { useInView } from "../hooks";
 
@@ -63,10 +64,25 @@ function Bars() {
   );
 }
 
-const BUGS = [
-  ["It passed simulation and failed on the board", "The parser dropped the first byte of every frame, so all four engines saw nothing on real traffic while every simulated test passed. I found it by comparing the FPGA’s internal counters, read over JTAG/VIO, with what my laptop predicted for each test phase."],
-  ["My first sinkhole didn’t work.", "I dropped the DNS reply and forged one from firmware, but the forged answer came from the gateway’s address, not the router the client asked. The fix was to rewrite the router’s own reply in flight."],
-  ["50 hostnames, then 3,000.", "A dense signature table fit only about 50 names in the board’s SRAM. Redesigning it as a compressed sparse double array brought that to roughly 3,000–3,100."],
+const BUGS: [string, string[]][] = [
+  ["It wouldn’t even boot", [
+    "The first time I loaded HASS onto the board, I expected it to work. My diagnostics said the FPGA was running, but it was stuck before boot. I suspected low power, so I applied more… to no avail.",
+    "A single bit was keeping the FPGA from reaching the boot instructions it needed to follow.",
+  ]],
+  ["It passed simulation, then went blind", [
+    "The parser dropped the first byte of every frame. All four engines saw nothing on real traffic while every simulated test passed.",
+    "I found it by comparing the counters inside the FPGA, read over JTAG, with what my laptop predicted. Then I built a testbench from 150 frames of real captured traffic so it couldn’t hide again.",
+  ]],
+  ["One lookup in 1,600 slipped through", [
+    "It would have been easy to call that random. Instead, I tested four theories in simulation. One reproduced the leak: the chip was reading memory before the signal had settled.",
+    "To be sure, I built a monitor into the chip itself. More than half of the reads were still settling within 8 ns of the deadline. The fix was to wait one more clock cycle. After that, there were no leaks in about 40,000 lookups.",
+  ]],
+  ["My first sinkhole didn’t work", [
+    "I dropped the DNS reply and forged one from firmware, but the forged answer came from the gateway’s address, not the router the client had asked. The fix was to rewrite the router’s own reply in flight.",
+  ]],
+  ["50 hostnames, then 3,000", [
+    "A dense signature table fit only about 50 names in the board’s memory. I redesigned it as a compressed sparse double array, which holds more than 3,000.",
+  ]],
 ];
 
 export default function Hass() {
@@ -81,7 +97,10 @@ export default function Hass() {
               <small>Hardware Accelerated Security System</small>
             </h2>
             <p className="lede">
-              A pop-up says your computer is infected and helpfully gives you a phone number to call. Antivirus only reacts once a payload runs, which can be too late. HASS is an FPGA that sits between the computer and the router and stops the bad lookup <b>before it resolves</b>. There’s nothing to install or set up, and the warning page is written for older adults.
+              A pop-up says your computer is infected and helpfully gives you a phone number to call. At Click With Confidence, I could teach seniors to spot that. I couldn’t teach them to see the malicious lookup behind it.
+            </p>
+            <p className="lede">
+              So I built HASS, an FPGA that sits between the computer and the router and stops the bad lookup <b>before it resolves</b>. There’s nothing to install, and the warning page is written for older adults. I taught myself Verilog and built it on my own, from the first line of logic to the firmware.
             </p>
             <ul className="facts">
               <li><b>$7.7B</b> lost by seniors, as reported to the FBI IC3 alone</li>
@@ -123,7 +142,7 @@ export default function Hass() {
           <Stat value={2.1} decimals={1} to="2.8" suffix=" ms" label="mean round trip through the device, incl. a Wi-Fi hop" />
         </div>
         <div className="stat-row stat-row-4">
-          <Stat value={97.9} decimals={1} suffix="%" label="of DGA windows flagged in simulation (0.8% false positives)" />
+          <Stat value={97.9} decimals={1} suffix="%" label="of simulated bot traffic flagged by the entropy engine on the board (0.8% false positives)" />
           <Stat value={23} suffix=" / 24" label="DGA families flagged on the board" />
           <Stat value={97.8} decimals={1} suffix="%" label="of CIC-IDS2017 SYN-attack flows caught (0.05% false positives)" />
           <Stat value={98.0} decimals={1} suffix="%" label="of 22,320 events matched the model with five attacks at once" />
@@ -135,17 +154,23 @@ export default function Hass() {
         </Reveal>
 
         <Reveal>
-          <h3 className="sub-h">Three things that broke</h3>
+          <h3 className="sub-h">What broke, and how I found it</h3>
+          <p className="lede log-intro">
+            My engineering log for HASS has 21 bugs in it. These five taught me the most.
+          </p>
         </Reveal>
-        <div className="bugs">
-          {BUGS.map(([h, p], i) => (
-            <Reveal key={h} delay={i * 90} className="bug">
-              <span>{`0${i + 1}`}</span>
+        <ol className="buglog">
+          {BUGS.map(([h, ps]) => (
+            <Reveal key={h} as="li">
               <h4>{h}</h4>
-              <p>{p}</p>
+              <div>
+                {ps.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
             </Reveal>
           ))}
-        </div>
+        </ol>
 
         <Reveal>
           <h3 className="sub-h">Under the hood</h3>
@@ -160,8 +185,32 @@ export default function Hass() {
           <p>
             HASS inspects DNS and connection rates, not encrypted contents, so DNS-over-HTTPS would bypass it.
             It holds about 3,000 hostnames, runs at 100 Mbit/s, and the entropy engine misses dictionary-word
-            DGAs such as simda. I haven’t tested beaconing detection. Next, I want to build a gigabit version and a check that can catch dictionary words.
+            DGAs such as simda. I haven’t tested beaconing detection.
           </p>
+        </Reveal>
+
+        <Reveal>
+          <h3 className="sub-h">What’s next</h3>
+          <div className="scene-story">
+            <div>
+              <h3>
+                From a prototype to something that can live in <em>a senior’s home</em>
+              </h3>
+              <p>
+                A modern home network runs ten times faster than my prototype can. The next HASS is a single custom
+                board with gigabit Ethernet and the same FPGA, so all four engines carry over. The schematic is
+                finished and I’m working on the layout.
+              </p>
+              <p>
+                After that come Wi-Fi, a way to catch lookups that browsers encrypt, and the test I care about most:
+                volunteers over 60 looking at its warnings and telling me what they think just happened.
+              </p>
+            </div>
+            <figure>
+              <NextBoard />
+              <figcaption>What the next board needs. A sketch, not the layout</figcaption>
+            </figure>
+          </div>
         </Reveal>
       </div>
     </section>

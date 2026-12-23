@@ -81,8 +81,10 @@ export default function Photography() {
             Through the <em>lens</em>
           </h2>
           <p className="lede">
-            I run Viraj Shah
-            Photography, and Nexus Sports Photography covers athletes. The photos below are from two trips: a safari in Tanzania, shot on a Canon EOS Rebel T4i, and a drive up the California coast to Yosemite.
+            I stare at glass way more than I’d like to admit. It goes back to a telescope my dad gave me, and these days
+            it’s mostly the front of a camera. I run Viraj Shah Photography, and I shoot athletes through Nexus Sports
+            Photography. The photos below are from two trips: a safari in Tanzania, shot on a Canon EOS Rebel T4i, and a
+            drive up the California coast to Yosemite.
           </p>
           <p className="ph-links">
             <a href="http://sites.google.com/view/virajshahphotography" target="_blank" rel="noopener noreferrer">

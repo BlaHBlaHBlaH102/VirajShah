@@ -87,13 +87,13 @@ export function useTheme() {
 }
 
 export const TABS = [
-  ["home", "Home"],
+  ["home", "Story"],
+  ["community", "Community"],
   ["hass", "HASS"],
+  ["robotics", "Builds"],
   ["research", "Research"],
   ["phasecore", "PhaseCore"],
-  ["robotics", "Robotics & Builds"],
   ["photography", "Photography"],
-  ["community", "Community"],
   ["background", "Background"],
 ] as const;
 export type TabId = (typeof TABS)[number][0];
@@ -114,5 +114,9 @@ export function useTab() {
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
+  useEffect(() => {
+    const label = TABS.find(([id]) => id === tab)![1];
+    document.title = tab === "home" ? "Viraj Shah | Maker Portfolio" : `${label} | Viraj Shah`;
+  }, [tab]);
   return tab;
 }
