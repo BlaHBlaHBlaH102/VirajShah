@@ -16,7 +16,7 @@ dl, pub = sys.argv[1:3]
 tz = sys.argv[3] if len(sys.argv) > 3 else None
 os.makedirs(os.path.join(pub, "photos"), exist_ok=True)
 
-PICKS = ["7866", "7914", "8797", "8070", "8148", "8157", "8266", "8402", "8475", "8553", "8346", "8650", "8756", "8036"]
+PICKS = ["8797", "8070", "8148", "8157", "8266", "8475", "8553", "8346", "8650", "8756", "8036"]
 src = os.path.join(dl, "california2026", "best pics", "edited")
 sizes = {}
 for n in PICKS:
