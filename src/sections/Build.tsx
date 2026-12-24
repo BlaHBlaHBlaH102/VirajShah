@@ -195,7 +195,7 @@ export default function Build() {
             <li><b>Woodworking &amp; woodturning.</b></li>
             <li>
               <b>Photography.</b> See the <a href="#/photography">California gallery</a>. I run{" "}
-              <a href="http://sites.google.com/view/virajshahphotography" target="_blank" rel="noopener noreferrer">Viraj Shah Photography</a>{" "}
+              <a href="https://virajphotography.vercel.app" target="_blank" rel="noopener noreferrer">Viraj Shah Photography</a>{" "}
               and shoot athletes through Nexus Sports Photography.
             </li>
             <li><b>Piano.</b> National Guild Auditions, Superior or Superior+ four years running (2021–2025), and a national feature in Guild Notes Magazine.</li>

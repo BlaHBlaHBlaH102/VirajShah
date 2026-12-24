@@ -2,25 +2,44 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { prefersReducedMotion } from "../hooks";
 
-export type Shot = { src: string; cap: string; ar: number };
+export type Shot = { small: string; cap: string; ar: number };
 
-const ROWS = [34, 0, -34]; // latitude of each band, degrees
-const TILE_H = 31;
-const GAP = 2;
+const SPAN = 60; // photos cover this many degrees either side of the equator
 const MAX_TILT = 0.42;
 const rad = THREE.MathUtils.degToRad;
 
+/** One slot per photo, in order around the globe. Bands nearer the poles are shorter, so they hold fewer. */
+function layout(n: number) {
+  const bands = Math.max(3, Math.round(Math.sqrt(n / 2))); // keeps the tiles close to 3:2
+  const height = (2 * SPAN) / bands;
+  const lats = Array.from({ length: bands }, (_, i) => SPAN - (i + 0.5) * height);
+  const len = lats.map((lat) => Math.cos(rad(lat)));
+  const total = len.reduce((a, b) => a + b, 0);
+  const slots: { lat: number; lon: number; step: number }[] = [];
+  let sum = 0;
+  let used = 0;
+  lats.forEach((lat, row) => {
+    sum += len[row];
+    const count = Math.round((n * sum) / total) - used;
+    used += count;
+    const step = 360 / count;
+    for (let i = 0; i < count; i++) slots.push({ lat, lon: (i + (row % 2) / 2) * step, step });
+  });
+  slots.sort((a, b) => a.lon - b.lon || b.lat - a.lat);
+  return { slots, height, gap: height / 10 };
+}
+
 /** A rectangle of the sphere's surface, with the photo cover-cropped into it. */
-function patch(lat: number, lon: number, dLon: number, imageAr: number) {
-  const tileAr = (dLon * Math.cos(rad(lat))) / TILE_H;
+function patch(lat: number, lon: number, dLon: number, dLat: number, imageAr: number) {
+  const tileAr = (dLon * Math.cos(rad(lat))) / dLat;
   const su = Math.min(1, tileAr / imageAr);
   const sv = Math.min(1, imageAr / tileAr);
-  const g = new THREE.PlaneGeometry(1, 1, 20, 16);
+  const g = new THREE.PlaneGeometry(1, 1, 10, 8);
   const pos = g.attributes.position;
   const uv = g.attributes.uv;
   for (let i = 0; i < pos.count; i++) {
     const a = rad(lon + pos.getX(i) * dLon);
-    const b = rad(lat + pos.getY(i) * TILE_H);
+    const b = rad(lat + pos.getY(i) * dLat);
     pos.setXYZ(i, Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a));
     uv.setXY(i, 0.5 + (uv.getX(i) - 0.5) * su, 0.5 + (uv.getY(i) - 0.5) * sv);
   }
@@ -68,17 +87,15 @@ export default function PhotoSphere({ shots, onOpen, onFail }: { shots: Shot[]; 
     const mo = new MutationObserver(applyTheme);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-    const perRow = Math.ceil(shots.length / ROWS.length);
-    const step = 360 / perRow;
+    const { slots, height, gap } = layout(shots.length);
     const loader = new THREE.TextureLoader();
     const tiles = shots.map((s, i) => {
-      const row = i % ROWS.length;
-      const lon = Math.floor(i / ROWS.length) * step + (row === 1 ? step / 2 : 0);
+      const { lat, lon, step } = slots[i];
       const material = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 });
-      const mesh = new THREE.Mesh(patch(ROWS[row], lon, step - GAP, s.ar), material);
+      const mesh = new THREE.Mesh(patch(lat, lon, step - gap, height - gap, s.ar), material);
       mesh.userData.i = i;
       globe.add(mesh);
-      material.map = loader.load(`${import.meta.env.BASE_URL}photos/${s.src}.jpg`, () => {
+      material.map = loader.load(s.small, () => {
         material.opacity = 1;
       });
       material.map.colorSpace = THREE.SRGBColorSpace;
@@ -109,12 +126,13 @@ export default function PhotoSphere({ shots, onOpen, onFail }: { shots: Shot[]; 
     };
 
     const reduced = prefersReducedMotion();
-    let yaw = 0;
+    let yaw = -1.5; // opens a quarter turn in, on the first trip
     let pitch = 0;
     let vYaw = 0;
     let vPitch = 0;
     let drag: { id: number; x: number; y: number; travel: number } | null = null;
     let touched = false;
+    let still = false; // the last press did not drag
     const tilt = (v: number) => THREE.MathUtils.clamp(v, -MAX_TILT, MAX_TILT);
 
     const down = (e: PointerEvent) => {
@@ -144,12 +162,18 @@ export default function PhotoSphere({ shots, onOpen, onFail }: { shots: Shot[]; 
     };
     const up = (e: PointerEvent) => {
       if (!drag || drag.id !== e.pointerId) return;
-      if (e.type === "pointerup" && drag.travel < 8) {
-        const i = pick(e.clientX, e.clientY);
-        if (i !== null) open.current(i);
-        vYaw = vPitch = 0;
-      }
+      still = e.type === "pointerup" && drag.travel < 8;
+      if (still) vYaw = vPitch = 0;
       drag = null;
+    };
+    // Opens on click, not pointerup: on a phone the click comes later and would land on the open photo and close it.
+    const click = (e: MouseEvent) => {
+      if (!still) return;
+      // a tap in the gap between two photos opens the one beside it
+      for (const [dx, dy] of [[0, 0], [0, 5], [0, -5], [5, 0], [-5, 0], [5, 5], [-5, -5], [5, -5], [-5, 5]]) {
+        const i = pick(e.clientX + dx, e.clientY + dy);
+        if (i !== null) return open.current(i);
+      }
     };
     const key = (e: KeyboardEvent) => {
       const turn: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -168,6 +192,7 @@ export default function PhotoSphere({ shots, onOpen, onFail }: { shots: Shot[]; 
     canvas.addEventListener("pointermove", move);
     canvas.addEventListener("pointerup", up);
     canvas.addEventListener("pointercancel", up);
+    canvas.addEventListener("click", click);
     canvas.addEventListener("keydown", key);
 
     let raf = 0;

@@ -434,6 +434,9 @@ button{font:inherit;color:inherit}
 .shot button{display:block;width:100%;padding:0;border:0;background:var(--wash);cursor:zoom-in;overflow:hidden;border-radius:2px}
 .shot:not(.tall) button{flex:none}
 .shot.tall button{flex:1;min-height:0}
+.contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(84px,9vw,128px),1fr));gap:6px;margin-top:clamp(18px,2.4vw,32px)}
+.contact button{display:block;padding:0;border:0;aspect-ratio:3/2;background:var(--wash);cursor:zoom-in;overflow:hidden;border-radius:2px}
+.contact img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ───────── PhaseCore model ───────── */
