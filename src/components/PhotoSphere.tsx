@@ -4,11 +4,28 @@ import { prefersReducedMotion } from "../hooks";
 
 export type Shot = { src: string; cap: string; ar: number };
 
-const ROWS = [34, 0, -34]; // latitude of each band, degrees
-const TILE_H = 31;
+const ROWS = [50, 30, 10, -10, -30, -50]; // latitude of each band, degrees
+const TILE_H = 18;
 const GAP = 2;
 const MAX_TILT = 0.42;
 const rad = THREE.MathUtils.degToRad;
+
+/** One slot per photo, in order around the globe. Bands nearer the poles are shorter, so they hold fewer. */
+function layout(n: number) {
+  const len = ROWS.map((lat) => Math.cos(rad(lat)));
+  const total = len.reduce((a, b) => a + b, 0);
+  const slots: { lat: number; lon: number; step: number }[] = [];
+  let sum = 0;
+  let used = 0;
+  ROWS.forEach((lat, row) => {
+    sum += len[row];
+    const count = Math.round((n * sum) / total) - used;
+    used += count;
+    const step = 360 / count;
+    for (let i = 0; i < count; i++) slots.push({ lat, lon: (i + (row % 2) / 2) * step, step });
+  });
+  return slots.sort((a, b) => a.lon - b.lon || b.lat - a.lat);
+}
 
 /** A rectangle of the sphere's surface, with the photo cover-cropped into it. */
 function patch(lat: number, lon: number, dLon: number, imageAr: number) {
@@ -68,17 +85,15 @@ export default function PhotoSphere({ shots, onOpen, onFail }: { shots: Shot[]; 
     const mo = new MutationObserver(applyTheme);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
-    const perRow = Math.ceil(shots.length / ROWS.length);
-    const step = 360 / perRow;
+    const slots = layout(shots.length);
     const loader = new THREE.TextureLoader();
     const tiles = shots.map((s, i) => {
-      const row = i % ROWS.length;
-      const lon = Math.floor(i / ROWS.length) * step + (row === 1 ? step / 2 : 0);
+      const { lat, lon, step } = slots[i];
       const material = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0 });
-      const mesh = new THREE.Mesh(patch(ROWS[row], lon, step - GAP, s.ar), material);
+      const mesh = new THREE.Mesh(patch(lat, lon, step - GAP, s.ar), material);
       mesh.userData.i = i;
       globe.add(mesh);
-      material.map = loader.load(`${import.meta.env.BASE_URL}photos/${s.src}.jpg`, () => {
+      material.map = loader.load(`${import.meta.env.BASE_URL}photos/s/${s.src}.jpg`, () => {
         material.opacity = 1;
       });
       material.map.colorSpace = THREE.SRGBColorSpace;

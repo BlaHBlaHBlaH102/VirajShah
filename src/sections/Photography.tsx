@@ -18,6 +18,28 @@ const TANZANIA: Shot[] = [
   { src: "tz-5111", cap: "Impala", ar: 3 / 2 },
   { src: "tz-5051", cap: "Shrike on a branch", ar: 3 / 2 },
   { src: "tz-4778", cap: "Ostrich in the grass", ar: 3 / 2 },
+  { src: "tz-4577", cap: "Wildebeest at a run", ar: 3 / 2 },
+  { src: "tz-4696", cap: "Zebras under the acacias", ar: 3 / 2 },
+  { src: "tz-4721", cap: "Giraffe in profile", ar: 3 / 2 },
+  { src: "tz-4784", cap: "Zebras, shoulder to shoulder", ar: 3 / 2 },
+  { src: "tz-4813", cap: "Yellow-billed stork, mid-call", ar: 3 / 2 },
+  { src: "tz-4870", cap: "Herd under an acacia", ar: 3 / 2 },
+  { src: "tz-4957", cap: "Lioness in profile", ar: 3 / 2 },
+  { src: "tz-5026", cap: "Elephant and calf", ar: 3 / 2 },
+  { src: "tz-5079", cap: "Hippos and oxpeckers", ar: 3 / 2 },
+  { src: "tz-5162", cap: "Lioness behind the flowers", ar: 3 / 2 },
+  { src: "tz-5238", cap: "Two giraffes", ar: 3 / 2 },
+  { src: "tz-5249", cap: "Eland carrying oxpeckers", ar: 3 / 2 },
+  { src: "tz-5273", cap: "Cheetah, close", ar: 3 / 2 },
+  { src: "tz-5286", cap: "Cheetahs, side by side", ar: 3 / 2 },
+  { src: "tz-5321", cap: "Superb starling", ar: 3 / 2 },
+  { src: "tz-5369", cap: "Young lion, eye to eye", ar: 3 / 2 },
+  { src: "tz-5432", cap: "Hippo, all the way open", ar: 3 / 2 },
+  { src: "tz-5499", cap: "Crowned crane", ar: 3 / 2 },
+  { src: "tz-5553", cap: "Flamingos in flight", ar: 3 / 2 },
+  { src: "tz-5563", cap: "Buffalo and an egret", ar: 2 / 3 },
+  { src: "tz-5614", cap: "Tusks and a stripped acacia", ar: 3 / 2 },
+  { src: "tz-5656", cap: "Zebras drinking", ar: 3 / 2 },
 ];
 
 const CALIFORNIA: Shot[] = [
@@ -35,6 +57,32 @@ const CALIFORNIA: Shot[] = [
   { src: "cali-8346", cap: "Yosemite granite and a waterfall", ar: 3 / 2 },
   { src: "cali-8756", cap: "Transamerica Pyramid, San Francisco", ar: 3 / 2 },
   { src: "cali-8036", cap: "Cliffs and surf, Big Sur coast", ar: 3 / 2 },
+  { src: "cali-7832", cap: "Container ship under the bridge", ar: 3 / 2 },
+  { src: "cali-7859", cap: "Tower and headland, with flowers", ar: 3 / 2 },
+  { src: "cali-7912", cap: "Golden Gate, lost in cloud", ar: 3 / 2 },
+  { src: "cali-7969", cap: "Sea rocks", ar: 2 / 3 },
+  { src: "cali-7979", cap: "Cypress over the cove", ar: 3 / 2 },
+  { src: "cali-8027", cap: "Two sea stacks", ar: 3 / 2 },
+  { src: "cali-8037", cap: "Sea stack", ar: 3 / 2 },
+  { src: "cali-8071", cap: "Bixby Bridge and the beach", ar: 3 / 2 },
+  { src: "cali-8104", cap: "Lone cypress", ar: 3 / 2 },
+  { src: "cali-8109", cap: "Headland and turquoise surf", ar: 3 / 2 },
+  { src: "cali-8163", cap: "Ice plant to the water", ar: 2 / 3 },
+  { src: "cali-8193", cap: "Cypress frame", ar: 3 / 2 },
+  { src: "cali-8214", cap: "One tree on the rocks", ar: 2 / 3 },
+  { src: "cali-8247", cap: "Cormorants in a row", ar: 3 / 2 },
+  { src: "cali-8277", cap: "Natural Bridges, head on", ar: 3 / 2 },
+  { src: "cali-8328", cap: "Yosemite waterfall", ar: 2 / 3 },
+  { src: "cali-8373", cap: "El Capitan", ar: 3 / 2 },
+  { src: "cali-8436", cap: "River of boulders", ar: 3 / 2 },
+  { src: "cali-8453", cap: "Half Dome in cloud light", ar: 3 / 2 },
+  { src: "cali-8514", cap: "Sun into the valley", ar: 3 / 2 },
+  { src: "cali-8564", cap: "Domes from the overlook", ar: 3 / 2 },
+  { src: "cali-8624", cap: "Bare domes", ar: 3 / 2 },
+  { src: "cali-8660", cap: "Sequoia with the sun behind it", ar: 2 / 3 },
+  { src: "cali-8703", cap: "Sequoia crown, close", ar: 3 / 2 },
+  { src: "cali-8717", cap: "Coit Tower", ar: 2 / 3 },
+  { src: "cali-8870", cap: "San Francisco under a cloud bank", ar: 3 / 2 },
 ];
 
 const ALL = [...TANZANIA, ...CALIFORNIA];
@@ -45,7 +93,7 @@ function Gallery({ shots, offset, onOpen }: { shots: Shot[]; offset: number; onO
       {shots.map((s, i) => (
         <figure key={s.src} className={`shot ${s.ar < 1 ? "tall" : ""}`}>
           <button onClick={() => onOpen(offset + i)} aria-label={`Open: ${s.cap}`} style={s.ar < 1 ? undefined : { aspectRatio: String(s.ar) }}>
-            <img src={`${base}photos/${s.src}.jpg`} alt={s.cap} loading="lazy" decoding="async" />
+            <img src={`${base}photos/s/${s.src}.jpg`} alt={s.cap} loading="lazy" decoding="async" />
           </button>
           <figcaption>{s.cap}</figcaption>
         </figure>
@@ -104,14 +152,14 @@ export default function Photography() {
 
             <h3 className="sub-h">California</h3>
             <Gallery shots={CALIFORNIA} offset={TANZANIA.length} onOpen={setOpen} />
-            <p className="gallery-note">California, 2026. Edited.</p>
+            <p className="gallery-note">California, 2026. Most are edited.</p>
           </>
         ) : (
           <>
             <Suspense fallback={<div className="sphere-stage" />}>
               <PhotoSphere shots={ALL} onOpen={setOpen} onFail={() => setGrid(true)} />
             </Suspense>
-            <p className="gallery-note">Tanzania, July 2025. California, 2026, edited.</p>
+            <p className="gallery-note">Tanzania, July 2025. California, 2026, mostly edited.</p>
           </>
         )}
       </div>
