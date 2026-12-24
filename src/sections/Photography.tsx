@@ -87,7 +87,7 @@ export default function Photography() {
             drive up the California coast to Yosemite.
           </p>
           <p className="ph-links">
-            <a href="http://sites.google.com/view/virajshahphotography" target="_blank" rel="noopener noreferrer">
+            <a href="https://virajphotography.vercel.app" target="_blank" rel="noopener noreferrer">
               Viraj Shah Photography ↗
             </a>
           </p>
